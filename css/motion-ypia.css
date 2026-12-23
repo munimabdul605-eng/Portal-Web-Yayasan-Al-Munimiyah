@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YPIA × Codecuy Organic Shapes + Sticky Stacking Deck (v17)
+   YPIA × Codecuy Organic Shapes + Sticky Stacking Deck (v18)
    Letakkan di: ./css/motion-ypia.css (setelah ./css/auralis.css)
    Menggabungkan:
    - Shape organik Codecuy/Crumbo (organic blob frame, extra-rounded cards, pill CTA)
@@ -19,14 +19,20 @@ html.dark {
   --ypia-accent-soft: rgba(52, 211, 153, 0.15);
 }
 
-/* 1. Serahkan kendali reveal ke GSAP tanpa konflik CSS lama */
+/* 1. Serahkan kendali reveal ke GSAP tanpa konflik transisi CSS lama */
+html.motion .reveal-on-scroll,
+html.motion .reveal-text,
+html.motion .table-modern tbody tr {
+  transition: none !important;
+  animation: none !important;
+}
+
 html.motion .reveal-on-scroll.reveal-ready:not(.is-visible),
 html.motion .reveal-text.reveal-ready:not(.is-visible),
 html.motion .table-modern tbody tr.reveal-ready:not(.is-visible) {
   opacity: 1;
   transform: none;
   clip-path: none;
-  transition: none;
 }
 
 html.motion .hero-depth-stage {
@@ -374,7 +380,7 @@ html.dark #unit-cards-grid.ypia-deck > .nextra-card {
 }
 
 /* --------------------------------------------------------------------------
-   7. Seamless Blob-Opening Hero Portal (v17)
+   7. Seamless Blob-Opening Hero Portal (v18)
       Bulatan foto awal membesar & membuka mulus langsung ke tampilan selanjutnya
    -------------------------------------------------------------------------- */
 .ypia-hero-portal {
@@ -773,7 +779,7 @@ html.dark .ypia-toast {
 }
 
 /* --------------------------------------------------------------------------
-   10. Frameless Header, Tanpa Garis Scroll Hijau, & Bubble-Chat Pop-ups (v17)
+   10. Frameless Header, Tanpa Garis Scroll Hijau, & Bubble-Chat Pop-ups (v18)
    -------------------------------------------------------------------------- */
 .scroll-progress-track,
 #scroll-progress-bar {
@@ -878,7 +884,7 @@ html.dark #mobile-menu.mobile-drawer::before {
 }
 
 /* --------------------------------------------------------------------------
-   11. Cardless Canvas Hero & Smooth Theme Toggle Ripple (v17)
+   11. Cardless Canvas Hero & Smooth Theme Toggle Ripple (v18)
    -------------------------------------------------------------------------- */
 .ypia-hero-bg {
   display: none !important;
@@ -985,7 +991,7 @@ html.ypia-theme-fading * {
 }
 
 /* --------------------------------------------------------------------------
-   12. Logo Scroll-Morph: Nama Hilang & Pill Background Meluncur dari Tombol Mode (v17)
+   12. Logo Scroll-Morph: Nama Hilang & Pill Background Meluncur dari Tombol Mode (v18)
    -------------------------------------------------------------------------- */
 .site-header .header-logo-frame {
   position: relative;
@@ -1033,7 +1039,7 @@ html.dark .ypia-logo-pill {
 }
 
 /* --------------------------------------------------------------------------
-   13. Hero Whitespace & Typographic Proportion Polish (v17)
+   13. Hero Whitespace & Typographic Proportion Polish (v18)
    -------------------------------------------------------------------------- */
 .ypia-hero-portal {
   min-height: 145vh;
@@ -1125,7 +1131,7 @@ html.dark .ypia-logo-pill {
 }
 
 /* --------------------------------------------------------------------------
-   14. Ambient Campus Background pada Area Bawah Hero (Gradasi Halus 4 Arah) (v17)
+   14. Ambient Campus Background pada Area Bawah Hero (Gradasi Halus 4 Arah) (v18)
    -------------------------------------------------------------------------- */
 .ypia-hero-ambient {
   position: absolute;
@@ -1166,4 +1172,27 @@ html.dark .ypia-hero-ambient img {
 .ypia-hero-shape {
   position: relative;
   z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   15. Desktop Nav Capsule & Clean Centered Desktop Modal (v18)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  #desktop-nav {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(9, 9, 11, 0.1);
+    border-radius: 9999px;
+    padding: 4px 6px;
+    box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.12);
+  }
+  html.dark #desktop-nav {
+    background: rgba(24, 24, 27, 0.78);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.55);
+  }
+  #drive-modal .modal-panel::before {
+    display: none !important;
+  }
 }

@@ -1,10 +1,13 @@
 /* ==========================================================================
-   YPIA × Crumbo + Codecuy Motion, Bento Grid & Scroll Layer (v4)
+   YPIA × Crumbo + Codecuy Visual, Motion & Scroll Layer (v5)
    Letakkan di: ./css/motion-ypia.css (dimuat tepat setelah ./css/auralis.css)
-   Menggabungkan:
-   - Crumbo: Bento Grid Hero, Scroll-Driven Expand, Scrubbed Timeline, Fan-Out
-   - Codecuy: Subtle Floaty Art, Primary CTA Sheen, Dual-Track CSS Marquee,
-              Smooth Interactive Tab Showcase & Smooth FAQ Accordion
+   Upgrade v5:
+   - Dot-grid canvas texture & subtle spotlight ala FigCraft Codecuy
+   - Universal GSAP ScrollTrigger.batch untuk SEMUA .reveal-on-scroll & .reveal-row
+   - Hero Bento entrance choreography + scroll parallax aktif di Desktop & Mobile
+   - Dual-row opposite CSS marquee (marquee-left & marquee-right)
+   - Interactive preview-window chrome pada Showcase 5 Jenjang (#hero-unit-panel)
+   - Tactile card elevation hover & scrubbed stack-section scale morph
    ========================================================================== */
 
 :root {
@@ -16,6 +19,10 @@
   --ypia-bento-main-ink: #fafafa;
   --ypia-bento-soft-bg: var(--bg-surface);
   --ypia-bento-tint-bg: var(--bg-band);
+
+  /* Dot-grid & spotlight ala FigCraft Codecuy (Light Mode) */
+  --ypia-dot-color: rgba(9, 9, 11, 0.085);
+  --ypia-spotlight: radial-gradient(640px circle at 50% 0%, rgba(5, 150, 105, 0.08), transparent 70%);
 
   /* Token warna ilustrasi editorial Bento (Light Mode) */
   --ypia-illus-surface: #f4f4f5;
@@ -33,6 +40,8 @@
 html.dark {
   --ypia-bento-main-bg: #141418;
   --ypia-bento-main-ink: #fafafa;
+  --ypia-dot-color: rgba(255, 255, 255, 0.075);
+  --ypia-spotlight: radial-gradient(640px circle at 50% 0%, rgba(52, 211, 153, 0.11), transparent 70%);
 
   /* Token warna ilustrasi editorial Bento (Dark Mode) */
   --ypia-illus-surface: #1f1f24;
@@ -46,10 +55,11 @@ html.dark {
 }
 
 /* --------------------------------------------------------------------------
-   1. Yield Legacy CSS Reveals & Hero Transform saat GSAP Motion Aktif
+   1. Yield Legacy CSS Reveals agar GSAP mengambil kendali penuh tanpa konflik
    -------------------------------------------------------------------------- */
 html.motion .reveal-on-scroll.reveal-ready:not(.is-visible),
-html.motion .reveal-text.reveal-ready:not(.is-visible) {
+html.motion .reveal-text.reveal-ready:not(.is-visible),
+html.motion .table-modern tbody tr.reveal-ready:not(.is-visible) {
   opacity: 1;
   transform: none;
   clip-path: none;
@@ -82,15 +92,56 @@ html.lenis body {
 }
 
 /* --------------------------------------------------------------------------
-   2. Codecuy-Inspired Micro-Motion Keyframes (Terkalibrasi Institusional)
+   2. Visual Texture ala Codecuy FigCraft (Dot-Grid Canvas + Tactile Lift)
+   -------------------------------------------------------------------------- */
+.ypia-hero,
+#unit.section-band,
+#konsultasi.section-band {
+  background-image:
+    var(--ypia-spotlight),
+    radial-gradient(var(--ypia-dot-color) 1.15px, transparent 1.15px);
+  background-size: 100% 100%, 24px 24px;
+  background-position: top center, 0 0;
+}
+
+/* Tactile hover elevation pada kartu Nextra & Bento */
+.nextra-card {
+  transition:
+    transform 0.35s var(--ypia-ease-pop),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ypia-ease-pop);
+}
+
+.nextra-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.18);
+}
+
+html.dark .nextra-card:hover {
+  box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Scroll Progress Bar lebih tegas */
+#scroll-progress-bar {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ypia-illus-accent), var(--ypia-illus-gold));
+}
+
+/* Stack-section scrubbed arrival base */
+.stack-section {
+  will-change: transform, border-radius;
+}
+
+/* --------------------------------------------------------------------------
+   3. Codecuy-Inspired Micro-Motion Keyframes
    -------------------------------------------------------------------------- */
 @keyframes ypiaFloaty {
-  0% { transform: translateY(calc(var(--fa, 3.5px) * -1)); }
-  100% { transform: translateY(var(--fa, 3.5px)); }
+  0% { transform: translateY(calc(var(--fa, 4px) * -1)); }
+  100% { transform: translateY(var(--fa, 4px)); }
 }
 
 @keyframes ypiaSheen {
-  0%, 72% { transform: translateX(-140%) skewX(-20deg); }
+  0%, 66% { transform: translateX(-140%) skewX(-20deg); }
   100% { transform: translateX(260%) skewX(-20deg); }
 }
 
@@ -106,11 +157,11 @@ html.lenis body {
 
 @keyframes ypiaPulseSoft {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 0.5; transform: scale(0.9); }
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Bento Grid + Scroll-Driven Expand Stage (Desktop >= 1024px)
+   4. Hero Bento Grid + Scroll-Driven Expand Stage (Desktop >= 1024px)
    -------------------------------------------------------------------------- */
 .ypia-hero {
   position: relative;
@@ -138,7 +189,7 @@ html.lenis body {
 
 @media (min-width: 1024px) {
   html.motion .ypia-hero {
-    min-height: 155vh;
+    min-height: 165vh;
   }
 
   .ypia-hero-stage {
@@ -178,12 +229,13 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  will-change: transform;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .ypia-tile:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.22);
 }
 
 /* Tile Utama (8 kolom desktop): Foto Kampus + Headline + CTA */
@@ -192,7 +244,7 @@ html.lenis body {
   min-height: clamp(320px, 46vh, 520px);
   background: var(--ypia-bento-main-bg);
   color: var(--ypia-bento-main-ink);
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
   justify-content: space-between;
 }
 
@@ -213,10 +265,10 @@ html.lenis body {
 
 .ypia-tile-main-bg img {
   width: 100%;
-  height: 100%;
+  height: 118%;
   object-fit: cover;
-  opacity: 0.32;
-  transform: scale(1.04);
+  opacity: 0.34;
+  transform: translateY(-6%) scale(1.05);
   will-change: transform;
 }
 
@@ -254,7 +306,7 @@ html.lenis body {
   height: 7px;
   border-radius: 999px;
   background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.24);
 }
 
 .ypia-hero-title {
@@ -278,7 +330,7 @@ html.lenis body {
   max-width: 58ch;
 }
 
-/* Kontras tombol CTA Hero + efek kilau sheen halus (adaptasi lc-sheen Codecuy) */
+/* Kontras tombol CTA Hero + efek kilau sheen (adaptasi lc-sheen Codecuy) */
 .ypia-tile-main .btn-with-icon {
   position: relative;
   background-color: #ffffff !important;
@@ -291,16 +343,16 @@ html.lenis body {
   content: '';
   position: absolute;
   inset: 0;
-  width: 42%;
+  width: 44%;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.78) 50%,
     transparent 100%
   );
   pointer-events: none;
   z-index: 5;
-  animation: ypiaSheen 4.8s ease-in-out infinite;
+  animation: ypiaSheen 4.2s ease-in-out infinite;
 }
 
 .ypia-tile-main .btn-with-icon:hover {
@@ -324,7 +376,7 @@ html.lenis body {
   background: rgba(255, 255, 255, 0.22) !important;
 }
 
-/* Tile Kanan Atas (4 kolom desktop): Highlight Status PPDB & Ilustrasi Kampus */
+/* Tile Kanan Atas (4 kolom desktop) */
 .ypia-tile-side {
   grid-column: span 12;
   background: var(--bg-surface);
@@ -360,16 +412,16 @@ html.lenis body {
   width: 100%;
   height: auto;
   max-height: 126px;
-  --fa: 3px;
-  animation: ypiaFloaty 4.2s ease-in-out infinite alternate;
+  --fa: 4px;
+  animation: ypiaFloaty 3.8s ease-in-out infinite alternate;
 }
 
 .ypia-tile-side:hover .ypia-side-art {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--border-strong);
 }
 
-/* 3 Tile Bawah dengan Ilustrasi Editorial + Floaty Halus */
+/* 3 Tile Bawah dengan Ilustrasi Editorial + Floaty */
 .ypia-tile-sub {
   grid-column: span 12;
   background: var(--ypia-bento-tint-bg);
@@ -408,8 +460,8 @@ html.lenis body {
   width: 100%;
   height: 100%;
   display: block;
-  --fa: 2.5px;
-  animation: ypiaFloaty 3.8s ease-in-out infinite alternate;
+  --fa: 3.5px;
+  animation: ypiaFloaty 3.4s ease-in-out infinite alternate;
 }
 
 .ypia-tile-sub:nth-of-type(4) .ypia-sub-art svg {
@@ -421,7 +473,7 @@ html.lenis body {
 }
 
 .ypia-tile-sub:hover .ypia-sub-art {
-  transform: translateY(-3px) scale(1.04);
+  transform: translateY(-4px) scale(1.05);
   border-color: var(--border-strong);
 }
 
@@ -436,19 +488,25 @@ html.lenis body {
 
 .ypia-illus-pulse {
   transform-origin: center;
-  animation: ypiaPulseSoft 2.6s ease-in-out infinite;
+  animation: ypiaPulseSoft 2.4s ease-in-out infinite;
 }
 
 /* --------------------------------------------------------------------------
-   4. Dual-Track CSS Marquee Pita Keunggulan YPIA (Adaptasi Codecuy Marquee)
+   5. Dual-Row Opposite CSS Marquee (Adaptasi penuh marquee-left/right Codecuy)
    -------------------------------------------------------------------------- */
-.ypia-marquee-wrap {
-  position: relative;
-  overflow: hidden;
+.ypia-marquee-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-band);
-  padding: 0.9rem 0;
+  padding: 0.95rem 0;
+}
+
+.ypia-marquee-wrap {
+  position: relative;
+  overflow: hidden;
   mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
@@ -457,13 +515,13 @@ html.lenis body {
   display: flex;
   width: max-content;
   gap: 0.75rem;
-  animation: ypiaMarqueeLeft 34s linear infinite;
+  animation: ypiaMarqueeLeft 30s linear infinite;
   will-change: transform;
 }
 
 .ypia-marquee-wrap[data-dir="right"] .ypia-marquee-track {
   animation-name: ypiaMarqueeRight;
-  animation-duration: 38s;
+  animation-duration: 34s;
 }
 
 .ypia-marquee-wrap:hover .ypia-marquee-track,
@@ -482,7 +540,7 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.95rem;
+  padding: 0.44rem 0.95rem;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -500,8 +558,59 @@ html.lenis body {
   flex-shrink: 0;
 }
 
+.ypia-marquee-dot--gold {
+  background: var(--ypia-illus-gold);
+}
+
 /* --------------------------------------------------------------------------
-   5. Smooth FAQ Accordion & Interactive Unit Showcase Polish
+   6. Interactive Showcase Preview Window Chrome (Adaptasi Codecuy Canvas Frame)
+   -------------------------------------------------------------------------- */
+.ypia-preview-frame {
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  overflow: hidden;
+}
+
+.ypia-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-band);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ypia-preview-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ypia-preview-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.ypia-preview-dots span:first-child {
+  background: var(--ypia-illus-accent);
+}
+
+.ypia-preview-frame #hero-unit-panel {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   7. Smooth FAQ Accordion, Unit Button Fix & Footer Polish
    -------------------------------------------------------------------------- */
 .faq-detail {
   overflow: hidden;
@@ -512,13 +621,6 @@ html.lenis body {
   transition: color 0.2s ease;
 }
 
-#hero-unit-panel {
-  will-change: transform, opacity;
-}
-
-/* --------------------------------------------------------------------------
-   6. Fix Overlap Tombol Kartu Unit Pendidikan & Kerapian Footer
-   -------------------------------------------------------------------------- */
 #unit-cards-grid .btn-with-icon-sm {
   width: auto;
   min-width: max-content;
@@ -537,7 +639,7 @@ html.lenis body {
 }
 
 /* --------------------------------------------------------------------------
-   7. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
+   8. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
    -------------------------------------------------------------------------- */
 .ypia-steps-track {
   position: relative;
@@ -561,7 +663,7 @@ html.lenis body {
   left: 0.45rem;
   width: 2px;
   border-radius: 999px;
-  background: var(--text-primary);
+  background: linear-gradient(180deg, var(--ypia-illus-accent), var(--text-primary));
   will-change: clip-path;
 }
 
@@ -579,12 +681,12 @@ html.lenis body {
   height: 10px;
   border-radius: 999px;
   background: var(--bg-surface);
-  border: 2px solid var(--text-primary);
+  border: 2px solid var(--ypia-illus-accent);
   z-index: 2;
 }
 
 /* --------------------------------------------------------------------------
-   8. Clip-Path Grow & Fan-Out Card Helpers
+   9. Clip-Path Grow & Fan-Out Card Helpers
    -------------------------------------------------------------------------- */
 [data-ypia-grow] {
   will-change: clip-path;
@@ -595,7 +697,7 @@ html.lenis body {
 }
 
 /* --------------------------------------------------------------------------
-   9. Reduced Motion Safety
+   10. Reduced Motion Safety
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html.motion .ypia-hero {

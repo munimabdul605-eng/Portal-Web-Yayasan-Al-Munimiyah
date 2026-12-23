@@ -1,12 +1,12 @@
 /**
- * YPIA × Crumbo Motion & Scroll Engine (v2)
+ * YPIA × Crumbo + Codecuy Motion & Scroll Engine (v4)
  * Letakkan di: ./js/motion-ypia.js
  *
- * Pembaruan v2:
- *  - Animasi scroll-driven Hero Bento dibatasi ke desktop (>= 1024px) via gsap.matchMedia()
- *    agar layar mobile tidak terjebak sticky stage tinggi.
- *  - Trigger SplitText dipercepat (rootMargin -4%, durasi 0.72s) agar judul section
- *    tidak terasa terpotong saat scroll cepat.
+ * Pembaruan v4:
+ *  - Animasi transisi Interactive Showcase saat user klik tab 5 jenjang (#hero-unit-panel)
+ *  - Smooth Accordion open/close untuk FAQ (#konsultasi) ala Codecuy
+ *  - Scroll-linked subtle parallax lift pada kartu eksposisi & stack-section headers
+ *  - Pause marquee otomatis saat keluar viewport via IntersectionObserver (hemat CPU HP)
  */
 (() => {
   const root = document.documentElement;
@@ -241,7 +241,55 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. Calibrated Scroll Reveals & Editorial SplitText (Lebih Sigap)
+  // 4. Codecuy-Style Interactive 5-Jenjang Showcase Panel Transition
+  // -------------------------------------------------------------------------
+  const unitPanel = $('#hero-unit-panel');
+  if (unitPanel) {
+    let firstLoad = true;
+    const panelObserver = new MutationObserver(() => {
+      if (firstLoad) {
+        firstLoad = false;
+        return;
+      }
+      gsap.fromTo(
+        unitPanel,
+        { y: 12, autoAlpha: 0.35 },
+        { y: 0, autoAlpha: 1, duration: 0.38, ease: 'power2.out', clearProps: 'transform' }
+      );
+    });
+    panelObserver.observe(unitPanel, { childList: true });
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Codecuy-Style Smooth FAQ Accordion Animation
+  // -------------------------------------------------------------------------
+  document.addEventListener('toggle', (e) => {
+    const detail = e.target;
+    if (!detail || !detail.matches || !detail.matches('details.faq-detail') || !detail.open) return;
+    const content = Array.from(detail.children).filter((el) => el.tagName !== 'SUMMARY');
+    if (!content.length) return;
+    gsap.fromTo(
+      content,
+      { y: -8, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out', stagger: 0.04, clearProps: 'transform' }
+    );
+  }, true);
+
+  // -------------------------------------------------------------------------
+  // 6. Auto-Pause CSS Marquee saat keluar viewport (hemat baterai/CPU HP)
+  // -------------------------------------------------------------------------
+  $$('.ypia-marquee-wrap').forEach((wrap) => {
+    const track = $('.ypia-marquee-track', wrap);
+    if (!track) return;
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        track.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      });
+    }).observe(wrap);
+  });
+
+  // -------------------------------------------------------------------------
+  // 7. Calibrated Scroll Reveals, Editorial SplitText & Subtle Card Parallax
   // -------------------------------------------------------------------------
   onSeen(hold($$('[data-ypia-reveal]').filter(isBelowFold)), (els) => {
     show(els);
@@ -285,8 +333,31 @@
     );
   }
 
+  // Subtle scrubbed depth lift pada kartu eksposisi di bawah Hero (desktop)
+  const expoCards = $$('.nextra-hero-band .nextra-card');
+  if (expoCards.length) {
+    gsap.matchMedia().add('(min-width: 1024px)', () => {
+      expoCards.forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { y: idx === 0 ? 28 : 44 },
+          {
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.nextra-hero-band',
+              start: 'top 92%',
+              end: 'top 35%',
+              scrub: true
+            }
+          }
+        );
+      });
+    });
+  }
+
   // -------------------------------------------------------------------------
-  // 5. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
+  // 8. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
   // -------------------------------------------------------------------------
   $$('[data-ypia-steps]').forEach((track) => {
     const line = $('.ypia-steps-line', track);
@@ -328,7 +399,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 6. Desktop Fan-Out Scrub untuk Grid Dinamis (#unit-cards-grid & #profil-struktur-grid)
+  // 9. Desktop Fan-Out Scrub untuk Grid Dinamis (#unit-cards-grid & #profil-struktur-grid)
   // -------------------------------------------------------------------------
   const wiredFans = new WeakSet();
   const wireFanGrid = (wrap) => {
@@ -389,7 +460,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 7. Clip-Path Grow Card (Adaptasi Crumbo [data-grow])
+  // 10. Clip-Path Grow Card (Adaptasi Crumbo [data-grow])
   // -------------------------------------------------------------------------
   $$('[data-ypia-grow]').forEach((card) => {
     if (!isBelowFold(card)) return;
@@ -413,7 +484,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 8. Refresh setelah Web Fonts selesai dimuat
+  // 11. Refresh setelah Web Fonts selesai dimuat
   // -------------------------------------------------------------------------
   if (document.fonts && document.fonts.status !== 'loaded') {
     document.fonts.ready.then(() => {

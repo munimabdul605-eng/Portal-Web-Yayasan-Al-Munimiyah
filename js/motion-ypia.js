@@ -1,22 +1,18 @@
 /**
- * YPIA × Crumbo Motion & Scroll Engine
- * Letakkan di: ./js/motion-ypia.js (dimuat dengan defer setelah GSAP, ScrollTrigger, SplitText, Lenis, dan app.js)
+ * YPIA × Crumbo Motion & Scroll Engine (v2)
+ * Letakkan di: ./js/motion-ypia.js
  *
- * Fitur yang diadaptasi dari Crumbo (dikalibrasi ke ritme institusional):
- *  1. Lenis 1.3.4 smooth scroll tersinkron dengan GSAP Ticker & ScrollTrigger
- *  2. Hero Bento Grid scroll-driven expand (clipPath inset + disperse halus)
- *  3. Editorial SplitText masked line reveal pada judul section
- *  4. Calibrated scroll reveals ([data-ypia-reveal], [data-ypia-pop])
- *  5. Desktop card fan-out scrub pada grid dinamis (#unit-cards-grid & #profil-struktur-grid)
- *  6. Scrubbed vertical timeline line pada jadwal 3 gelombang PPDB ([data-ypia-steps])
- *  7. Clip-path grow card ([data-ypia-grow]) pada Pusat Rujukan & Konsultasi
+ * Pembaruan v2:
+ *  - Animasi scroll-driven Hero Bento dibatasi ke desktop (>= 1024px) via gsap.matchMedia()
+ *    agar layar mobile tidak terjebak sticky stage tinggi.
+ *  - Trigger SplitText dipercepat (rootMargin -4%, durasi 0.72s) agar judul section
+ *    tidak terasa terpotong saat scroll cepat.
  */
 (() => {
   const root = document.documentElement;
   const $ = (sel, scope = document) => scope.querySelector(sel);
   const $$ = (sel, scope = document) => Array.from(scope.querySelectorAll(sel));
 
-  // Hormati prefers-reduced-motion & pastikan GSAP + ScrollTrigger tersedia
   if (
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     !root.classList.contains('motion') ||
@@ -67,7 +63,7 @@
         }
         lenis.scrollTo(target, {
           offset: hash === '#beranda' ? 0 : -76,
-          duration: 1.05
+          duration: 1.0
         });
       }
     },
@@ -75,7 +71,7 @@
   );
 
   // -------------------------------------------------------------------------
-  // 2. Utility Observers (pola Crumbo: lazy-init dekat viewport)
+  // 2. Utility Observers
   // -------------------------------------------------------------------------
   const HEADER_H = 72;
   const isBelowFold = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.96;
@@ -90,7 +86,7 @@
     return { x, y, w: el.offsetWidth, h: el.offsetHeight };
   };
 
-  const onSeen = (els, fn, rootMargin = '0px 0px -10% 0px') => {
+  const onSeen = (els, fn, rootMargin = '0px 0px -6% 0px') => {
     if (!els.length) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -123,10 +119,13 @@
   };
   const show = (els) => els.forEach((el) => el.classList.remove('pre'));
 
-  // Sticky offset helper untuk stage yang lebih tinggi dari viewport
   const stages = $$('[data-ypia-stick]');
   const updateStick = () => {
     stages.forEach((st) => {
+      if (window.innerWidth < 1024) {
+        st.style.removeProperty('--stick');
+        return;
+      }
       const topVal = Math.min(HEADER_H, window.innerHeight - st.offsetHeight);
       st.style.setProperty('--stick', `${topVal}px`);
     });
@@ -135,7 +134,7 @@
   window.addEventListener('resize', updateStick);
 
   // -------------------------------------------------------------------------
-  // 3. Hero Bento Grid + Scroll-Driven Expand (Adaptasi Crumbo .hero)
+  // 3. Hero Bento Grid + Scroll-Driven Expand (Khusus Desktop >= 1024px)
   // -------------------------------------------------------------------------
   const heroSec = $('.ypia-hero');
   if (heroSec) {
@@ -147,107 +146,109 @@
     const bgImg = $('.ypia-tile-main-bg img', mainTile || heroSec);
 
     if (stage && mainTile && flood) {
-      const geom = { others: [] };
+      gsap.matchMedia().add('(min-width: 1024px)', () => {
+        const geom = { others: [] };
 
-      const measureHero = () => {
-        geom.vh = window.innerHeight;
-        geom.sw = stage.offsetWidth;
-        geom.sh = stage.offsetHeight;
-        geom.top = Math.max(0, geom.sh - geom.vh);
-        geom.m = offTo(mainTile, stage);
-        geom.r = parseFloat(getComputedStyle(mainTile).borderTopLeftRadius) || 24;
+        const measureHero = () => {
+          geom.vh = window.innerHeight;
+          geom.sw = stage.offsetWidth;
+          geom.sh = stage.offsetHeight;
+          geom.top = Math.max(0, geom.sh - geom.vh);
+          geom.m = offTo(mainTile, stage);
+          geom.r = parseFloat(getComputedStyle(mainTile).borderTopLeftRadius) || 24;
 
-        const cx = geom.m.x + geom.m.w / 2;
-        const cy = geom.m.y + geom.m.h / 2;
-        const far = Math.max(geom.sw, geom.vh) * 0.42;
+          const cx = geom.m.x + geom.m.w / 2;
+          const cy = geom.m.y + geom.m.h / 2;
+          const far = Math.max(geom.sw, geom.vh) * 0.42;
 
-        geom.others = otherTiles.map((tile) => {
-          const o = offTo(tile, stage);
-          const dx = o.x + o.w / 2 - cx;
-          const dy = o.y + o.h / 2 - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-          return {
-            x: (dx / dist) * far,
-            y: (dy / dist) * far,
-            r: dx >= 0 ? 5 : -5
-          };
+          geom.others = otherTiles.map((tile) => {
+            const o = offTo(tile, stage);
+            const dx = o.x + o.w / 2 - cx;
+            const dy = o.y + o.h / 2 - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            return {
+              x: (dx / dist) * far,
+              y: (dy / dist) * far,
+              r: dx >= 0 ? 5 : -5
+            };
+          });
+        };
+
+        measureHero();
+        ScrollTrigger.addEventListener('refreshInit', measureHero);
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: heroSec,
+            start: () => `top+=${geom.top} top`,
+            end: 'bottom bottom',
+            scrub: true,
+            invalidateOnRefresh: true
+          }
         });
-      };
 
-      measureHero();
-      ScrollTrigger.addEventListener('refreshInit', measureHero);
-
-      const tl = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          trigger: heroSec,
-          start: () => `top+=${geom.top} top`,
-          end: 'bottom bottom',
-          scrub: true,
-          invalidateOnRefresh: true
-        }
-      });
-
-      // Lapisan latar utama melebar halus menutupi stage
-      tl.fromTo(
-        flood,
-        {
-          clipPath: () =>
-            `inset(${geom.m.y}px ${geom.sw - geom.m.x - geom.m.w}px ${geom.sh - geom.m.y - geom.m.h}px ${geom.m.x}px round ${geom.r}px)`
-        },
-        {
-          clipPath: () => `inset(${geom.top}px 0px 0px 0px round 0px)`,
-          ease: 'power2.inOut',
-          duration: 1
-        },
-        0
-      );
-
-      // Tile samping & bawah bergeser keluar dengan rotasi terkendali
-      otherTiles.forEach((tile, i) => {
-        tl.to(
-          tile,
+        tl.fromTo(
+          flood,
           {
-            x: () => geom.others[i].x,
-            y: () => geom.others[i].y,
-            rotation: () => geom.others[i].r,
-            autoAlpha: 0,
-            ease: 'power2.in',
-            duration: 0.78
+            clipPath: () =>
+              `inset(${geom.m.y}px ${geom.sw - geom.m.x - geom.m.w}px ${geom.sh - geom.m.y - geom.m.h}px ${geom.m.x}px round ${geom.r}px)`
+          },
+          {
+            clipPath: () => `inset(${geom.top}px 0px 0px 0px round 0px)`,
+            ease: 'power2.inOut',
+            duration: 1
           },
           0
         );
-      });
 
-      // Zoom lembut pada foto latar kampus
-      if (bgImg) {
-        tl.to(bgImg, { scale: 1.14, opacity: 0.46, ease: 'power2.inOut', duration: 1 }, 0);
-      }
+        otherTiles.forEach((tile, i) => {
+          tl.to(
+            tile,
+            {
+              x: () => geom.others[i].x,
+              y: () => geom.others[i].y,
+              rotation: () => geom.others[i].r,
+              autoAlpha: 0,
+              ease: 'power2.in',
+              duration: 0.78
+            },
+            0
+          );
+        });
 
-      // Split ringan pada baris judul utama
-      titleLines.forEach((line, i) => {
-        tl.to(
-          line,
-          {
-            x: i % 2 === 0 ? -18 : 18,
-            ease: 'power2.inOut',
-            duration: 0.9
-          },
-          0.05
-        );
+        if (bgImg) {
+          tl.to(bgImg, { scale: 1.14, opacity: 0.46, ease: 'power2.inOut', duration: 1 }, 0);
+        }
+
+        titleLines.forEach((line, i) => {
+          tl.to(
+            line,
+            {
+              x: i % 2 === 0 ? -18 : 18,
+              ease: 'power2.inOut',
+              duration: 0.9
+            },
+            0.05
+          );
+        });
+
+        return () => {
+          ScrollTrigger.removeEventListener('refreshInit', measureHero);
+        };
       });
     }
   }
 
   // -------------------------------------------------------------------------
-  // 4. Calibrated Scroll Reveals & Editorial SplitText
+  // 4. Calibrated Scroll Reveals & Editorial SplitText (Lebih Sigap)
   // -------------------------------------------------------------------------
   onSeen(hold($$('[data-ypia-reveal]').filter(isBelowFold)), (els) => {
     show(els);
     gsap.fromTo(
       els,
-      { y: 36, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out', stagger: 0.07, clearProps: 'transform' }
+      { y: 32, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.75, ease: 'power3.out', stagger: 0.07, clearProps: 'transform' }
     );
   });
 
@@ -255,8 +256,8 @@
     show(els);
     gsap.fromTo(
       els,
-      { y: 34, scale: 0.95, autoAlpha: 0 },
-      { y: 0, scale: 1, autoAlpha: 1, duration: 0.75, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }
+      { y: 30, scale: 0.95, autoAlpha: 0 },
+      { y: 0, scale: 1, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }
     );
   });
 
@@ -272,15 +273,15 @@
             autoSplit: true,
             onSplit: (self) =>
               gsap.from(self.lines, {
-                yPercent: 108,
-                duration: 0.92,
+                yPercent: 105,
+                duration: 0.72,
                 ease: 'power3.out',
-                stagger: 0.08
+                stagger: 0.06
               })
           });
         });
       },
-      '0px 0px -12% 0px'
+      '0px 0px -4% 0px'
     );
   }
 
@@ -301,8 +302,8 @@
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: track,
-          start: 'top 80%',
-          end: 'bottom 65%',
+          start: 'top 82%',
+          end: 'bottom 68%',
           scrub: true,
           invalidateOnRefresh: true
         }
@@ -318,7 +319,7 @@
       steps.forEach((step, idx) => {
         tl.fromTo(
           step,
-          { y: 32, scale: 0.96, autoAlpha: 0 },
+          { y: 28, scale: 0.97, autoAlpha: 0 },
           { y: 0, scale: 1, autoAlpha: 1, ease: 'power3.out', duration: 0.18 },
           positions[idx]
         );
@@ -377,7 +378,6 @@
 
   $$('[data-ypia-fan]').forEach((wrap) => {
     wireFanGrid(wrap);
-    // Pantau jika js/app.js merender kartu secara asinkron dari kb.json
     const mo = new MutationObserver(() => {
       wireFanGrid(wrap);
       if (wiredFans.has(wrap)) {

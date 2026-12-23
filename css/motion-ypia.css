@@ -1,5 +1,5 @@
 /* ==========================================================================
-   YPIA × Crumbo Motion, Bento Grid & Scroll Choreography Layer
+   YPIA × Crumbo Motion, Bento Grid & Scroll Choreography Layer (v2)
    Letakkan di: ./css/motion-ypia.css (dimuat tepat setelah ./css/auralis.css)
    Mempertahankan palet Light/Dark Nextra YPIA + 5 section resmi.
    ========================================================================== */
@@ -57,33 +57,24 @@ html.lenis body {
 }
 
 /* --------------------------------------------------------------------------
-   2. Hero Bento Grid + Scroll-Driven Expand Stage (Adaptasi Crumbo .hero)
+   2. Hero Bento Grid + Scroll-Driven Expand Stage (Desktop >= 1024px)
+   Di mobile/tablet (< 1024px), Bento Grid tampil rapi tanpa sticky scroll.
    -------------------------------------------------------------------------- */
 .ypia-hero {
   position: relative;
   background-color: var(--bg-canvas);
 }
 
-html.motion .ypia-hero {
-  min-height: 155vh;
-}
-
 .ypia-hero-stage {
   position: relative;
   width: 100%;
-  min-height: calc(100svh - 72px);
   padding: clamp(14px, 2vw, 24px) clamp(14px, 2.4vw, 28px) clamp(24px, 3vw, 40px);
   display: flex;
   align-items: stretch;
   overflow: hidden;
 }
 
-html.motion .ypia-hero-stage {
-  position: sticky;
-  top: var(--stick, 72px);
-}
-
-/* Lapisan flood yang melebar dari kartu utama menjadi full-bleed saat scroll */
+/* Lapisan flood hanya aktif pada mode desktop scroll-expand */
 .ypia-flood {
   position: absolute;
   inset: 0;
@@ -94,8 +85,23 @@ html.motion .ypia-hero-stage {
   will-change: clip-path, opacity;
 }
 
-html.motion .ypia-flood {
-  opacity: 1;
+@media (min-width: 1024px) {
+  html.motion .ypia-hero {
+    min-height: 155vh;
+  }
+
+  .ypia-hero-stage {
+    min-height: calc(100svh - 72px);
+  }
+
+  html.motion .ypia-hero-stage {
+    position: sticky;
+    top: var(--stick, 72px);
+  }
+
+  html.motion .ypia-flood {
+    opacity: 1;
+  }
 }
 
 .ypia-bento {
@@ -129,10 +135,10 @@ html.motion .ypia-flood {
   border-color: var(--border-strong);
 }
 
-/* Tile Utama (Kiri/Tengah 8 kolom): Foto Kampus + Headline + CTA */
+/* Tile Utama (8 kolom desktop): Foto Kampus + Headline + CTA */
 .ypia-tile-main {
   grid-column: span 12;
-  min-height: clamp(360px, 52vh, 520px);
+  min-height: clamp(320px, 46vh, 520px);
   background: var(--ypia-bento-main-bg);
   color: var(--ypia-bento-main-ink);
   border-color: rgba(255, 255, 255, 0.1);
@@ -177,7 +183,7 @@ html.motion .ypia-flood {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.35rem;
   height: 100%;
 }
 
@@ -203,8 +209,8 @@ html.motion .ypia-flood {
 .ypia-hero-title {
   font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.85rem, 3.8vw, 3.35rem);
-  line-height: 1.06;
+  font-size: clamp(1.45rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: #ffffff;
 }
@@ -215,35 +221,41 @@ html.motion .ypia-flood {
 }
 
 .ypia-hero-copy {
-  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  font-size: clamp(0.875rem, 1.15vw, 1.05rem);
   line-height: 1.65;
   color: rgba(244, 244, 245, 0.86);
   max-width: 58ch;
 }
 
+/* Fix kontras tombol CTA Hero di Light & Dark Mode (mengalahkan !important auralis.css) */
 .ypia-tile-main .btn-with-icon {
-  background: #ffffff;
-  color: #09090b;
-  border-color: rgba(255, 255, 255, 0.2);
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.ypia-tile-main .btn-with-icon:hover {
+  background-color: #e4e4e7 !important;
+  color: #09090b !important;
 }
 
 .ypia-tile-main .btn-with-icon .btn-icon-circle {
-  background: #09090b;
-  color: #ffffff;
+  background-color: #09090b !important;
+  color: #ffffff !important;
 }
 
 .ypia-tile-main .btn-secondary {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
   backdrop-filter: blur(8px);
 }
 
 .ypia-tile-main .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.22) !important;
 }
 
-/* Tile Kanan Atas (4 kolom): Highlight Status PPDB & Daya Tampung */
+/* Tile Kanan Atas (4 kolom desktop): Highlight Status PPDB & Program Inti */
 .ypia-tile-side {
   grid-column: span 12;
   background: var(--bg-surface);
@@ -263,7 +275,7 @@ html.motion .ypia-flood {
   }
 }
 
-/* 3 Tile Bawah (masing-masing 4 kolom di desktop) */
+/* 3 Tile Bawah (masing-masing 4 kolom di tablet/desktop) */
 .ypia-tile-sub {
   grid-column: span 12;
   background: var(--ypia-bento-tint-bg);
@@ -280,14 +292,34 @@ html.motion .ypia-flood {
 .ypia-tile-metric {
   font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
-  line-height: 1;
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
-   3. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
+   3. Fix Overlap Tombol Kartu Unit Pendidikan & Kerapian Footer
+   -------------------------------------------------------------------------- */
+#unit-cards-grid .btn-with-icon-sm {
+  width: auto;
+  min-width: max-content;
+  padding: 0 50px 0 18px !important;
+}
+
+#unit-cards-grid .btn-with-icon-sm:hover {
+  padding: 0 18px 0 50px !important;
+}
+
+@media (min-width: 1024px) {
+  footer .flex.flex-wrap.gap-1 {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
    -------------------------------------------------------------------------- */
 .ypia-steps-track {
   position: relative;
@@ -334,7 +366,7 @@ html.motion .ypia-flood {
 }
 
 /* --------------------------------------------------------------------------
-   4. Clip-Path Grow & Fan-Out Card Helpers
+   5. Clip-Path Grow & Fan-Out Card Helpers
    -------------------------------------------------------------------------- */
 [data-ypia-grow] {
   will-change: clip-path;
@@ -345,7 +377,7 @@ html.motion .ypia-flood {
 }
 
 /* --------------------------------------------------------------------------
-   5. Reduced Motion Safety
+   6. Reduced Motion Safety
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html.motion .ypia-hero {

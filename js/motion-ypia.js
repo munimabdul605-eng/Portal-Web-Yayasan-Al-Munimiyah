@@ -1,12 +1,15 @@
 /**
- * YPIA × Crumbo + Codecuy Motion & Scroll Engine (v4)
+ * YPIA × Crumbo + Codecuy Motion & Scroll Engine (v5 — High-Impact & Mobile-Aware)
  * Letakkan di: ./js/motion-ypia.js
  *
- * Pembaruan v4:
- *  - Animasi transisi Interactive Showcase saat user klik tab 5 jenjang (#hero-unit-panel)
- *  - Smooth Accordion open/close untuk FAQ (#konsultasi) ala Codecuy
- *  - Scroll-linked subtle parallax lift pada kartu eksposisi & stack-section headers
- *  - Pause marquee otomatis saat keluar viewport via IntersectionObserver (hemat CPU HP)
+ * Pembaruan v5 (supaya motion & scroll beneran kerasa di Desktop & HP):
+ *  1. Hero Bento Entrance Choreography langsung jalan saat halaman dibuka (desktop & mobile).
+ *  2. Hero Image Parallax berjalan saat scroll di desktop MAUPUN mobile.
+ *  3. Universal GSAP ScrollTrigger.batch untuk SEMUA .reveal-on-scroll, .reveal-text, dan
+ *     baris tabel .reveal-row (mengatasi dead-zone kartu diam di versi sebelumnya).
+ *  4. Scrubbed Stack-Section Arrival (tiap section menumpuk dengan efek scale 0.96 -> 1).
+ *  5. Desktop Hero Bento Scroll-Expand + Fan-Out Kartu Unit/Profil + Scrubbed Timeline PPDB.
+ *  6. Codecuy Interactive 5-Jenjang Panel Transition + Smooth FAQ Accordion + Auto-Pause Marquee.
  */
 (() => {
   const root = document.documentElement;
@@ -26,6 +29,7 @@
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if (window.SplitText) {
     gsap.registerPlugin(window.SplitText);
   }
@@ -36,7 +40,7 @@
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({
-      lerp: 0.1,
+      lerp: 0.095,
       smoothWheel: true
     });
     lenis.on('scroll', ScrollTrigger.update);
@@ -63,7 +67,7 @@
         }
         lenis.scrollTo(target, {
           offset: hash === '#beranda' ? 0 : -76,
-          duration: 1.0
+          duration: 1.05
         });
       }
     },
@@ -71,7 +75,7 @@
   );
 
   // -------------------------------------------------------------------------
-  // 2. Utility Observers
+  // 2. Utility Helpers
   // -------------------------------------------------------------------------
   const HEADER_H = 72;
   const isBelowFold = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.96;
@@ -134,7 +138,81 @@
   window.addEventListener('resize', updateStick);
 
   // -------------------------------------------------------------------------
-  // 3. Hero Bento Grid + Scroll-Driven Expand (Khusus Desktop >= 1024px)
+  // 3. Hero Bento Entrance Choreography (Langsung kerasa di Desktop & Mobile!)
+  // -------------------------------------------------------------------------
+  const heroTiles = $$('.ypia-bento > .ypia-tile');
+  if (heroTiles.length) {
+    const mmHero = gsap.matchMedia();
+    // Desktop: semua 5 tile Bento langsung entrance berurutan
+    mmHero.add('(min-width: 1024px)', () => {
+      gsap.fromTo(
+        heroTiles,
+        { y: 42, scale: 0.95, autoAlpha: 0 },
+        {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          stagger: 0.085,
+          clearProps: 'transform'
+        }
+      );
+    });
+    // Mobile/HP: tile utama langsung tampil, tile Bento berikutnya muncul tegas saat di-scroll
+    mmHero.add('(max-width: 1023px)', () => {
+      const [firstTile, ...restTiles] = heroTiles;
+      if (firstTile) {
+        gsap.fromTo(
+          firstTile,
+          { y: 34, scale: 0.96, autoAlpha: 0 },
+          { y: 0, scale: 1, autoAlpha: 1, duration: 0.78, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+      restTiles.forEach((tile) => {
+        gsap.fromTo(
+          tile,
+          { y: 44, scale: 0.94, autoAlpha: 0 },
+          {
+            y: 0,
+            scale: 1,
+            autoAlpha: 1,
+            duration: 0.72,
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: tile,
+              start: 'top 92%',
+              once: true
+            }
+          }
+        );
+      });
+    });
+  }
+
+  // Parallax vertikal lembut pada foto latar Hero (aktif di Desktop & Mobile)
+  const heroBgImg = $('.ypia-tile-main-bg img');
+  const heroMainTile = $('.ypia-tile-main');
+  if (heroBgImg && heroMainTile) {
+    gsap.fromTo(
+      heroBgImg,
+      { yPercent: -7 },
+      {
+        yPercent: 9,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroMainTile,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      }
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Hero Bento Scroll-Driven Expand (Khusus Desktop >= 1024px)
   // -------------------------------------------------------------------------
   const heroSec = $('.ypia-hero');
   if (heroSec) {
@@ -143,7 +221,6 @@
     const flood = $('.ypia-flood', heroSec);
     const otherTiles = $$('.ypia-bento > .ypia-tile', heroSec).filter((t) => t !== mainTile);
     const titleLines = $$('.ypia-hero-title .ypia-fit', mainTile || heroSec);
-    const bgImg = $('.ypia-tile-main-bg img', mainTile || heroSec);
 
     if (stage && mainTile && flood) {
       gsap.matchMedia().add('(min-width: 1024px)', () => {
@@ -159,7 +236,7 @@
 
           const cx = geom.m.x + geom.m.w / 2;
           const cy = geom.m.y + geom.m.h / 2;
-          const far = Math.max(geom.sw, geom.vh) * 0.42;
+          const far = Math.max(geom.sw, geom.vh) * 0.48;
 
           geom.others = otherTiles.map((tile) => {
             const o = offTo(tile, stage);
@@ -169,7 +246,7 @@
             return {
               x: (dx / dist) * far,
               y: (dy / dist) * far,
-              r: dx >= 0 ? 5 : -5
+              r: dx >= 0 ? 7 : -7
             };
           });
         };
@@ -217,15 +294,11 @@
           );
         });
 
-        if (bgImg) {
-          tl.to(bgImg, { scale: 1.14, opacity: 0.46, ease: 'power2.inOut', duration: 1 }, 0);
-        }
-
         titleLines.forEach((line, i) => {
           tl.to(
             line,
             {
-              x: i % 2 === 0 ? -18 : 18,
+              x: i % 2 === 0 ? -24 : 24,
               ease: 'power2.inOut',
               duration: 0.9
             },
@@ -241,74 +314,88 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. Codecuy-Style Interactive 5-Jenjang Showcase Panel Transition
+  // 5. Universal GSAP ScrollTrigger.batch untuk SEMUA .reveal-on-scroll & .reveal-row
+  //    (Membuat setiap kartu, tabel, beasiswa, checklist & FAQ beneran hidup!)
   // -------------------------------------------------------------------------
-  const unitPanel = $('#hero-unit-panel');
-  if (unitPanel) {
-    let firstLoad = true;
-    const panelObserver = new MutationObserver(() => {
-      if (firstLoad) {
-        firstLoad = false;
-        return;
-      }
-      gsap.fromTo(
-        unitPanel,
-        { y: 12, autoAlpha: 0.35 },
-        { y: 0, autoAlpha: 1, duration: 0.38, ease: 'power2.out', clearProps: 'transform' }
-      );
+  const batchRevealSelector =
+    '.reveal-on-scroll:not([data-ypia-grow]):not([data-ypia-fan] > *), .reveal-text:not([data-ypia-split])';
+
+  const revealTargets = $$(batchRevealSelector).filter(isBelowFold);
+  if (revealTargets.length) {
+    gsap.set(revealTargets, { y: 44, scale: 0.965, autoAlpha: 0 });
+    ScrollTrigger.batch(revealTargets, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.82,
+          ease: 'power3.out',
+          stagger: 0.08,
+          clearProps: 'transform'
+        })
     });
-    panelObserver.observe(unitPanel, { childList: true });
+  }
+
+  // Pantau tabel biaya dinamis (#fee-master-tbody) untuk staggered row reveal
+  const feeBody = $('#fee-master-tbody');
+  if (feeBody) {
+    const animateRows = () => {
+      const rows = $$('tr', feeBody);
+      if (!rows.length || feeBody.dataset.ypiaAnimated) return;
+      feeBody.dataset.ypiaAnimated = '1';
+      gsap.set(rows, { x: -24, autoAlpha: 0 });
+      ScrollTrigger.create({
+        trigger: feeBody,
+        start: 'top 88%',
+        once: true,
+        onEnter: () =>
+          gsap.to(rows, {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.62,
+            ease: 'power3.out',
+            stagger: 0.07,
+            clearProps: 'transform'
+          })
+      });
+    };
+    animateRows();
+    const moFee = new MutationObserver(() => {
+      animateRows();
+      if (feeBody.dataset.ypiaAnimated) {
+        moFee.disconnect();
+        ScrollTrigger.refresh();
+      }
+    });
+    moFee.observe(feeBody, { childList: true });
   }
 
   // -------------------------------------------------------------------------
-  // 5. Codecuy-Style Smooth FAQ Accordion Animation
+  // 6. Scrubbed Stack-Section Arrival (Berasa "naik & membuka" saat scroll)
   // -------------------------------------------------------------------------
-  document.addEventListener('toggle', (e) => {
-    const detail = e.target;
-    if (!detail || !detail.matches || !detail.matches('details.faq-detail') || !detail.open) return;
-    const content = Array.from(detail.children).filter((el) => el.tagName !== 'SUMMARY');
-    if (!content.length) return;
+  $$('.stack-section').forEach((sec) => {
     gsap.fromTo(
-      content,
-      { y: -8, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.32, ease: 'power2.out', stagger: 0.04, clearProps: 'transform' }
-    );
-  }, true);
-
-  // -------------------------------------------------------------------------
-  // 6. Auto-Pause CSS Marquee saat keluar viewport (hemat baterai/CPU HP)
-  // -------------------------------------------------------------------------
-  $$('.ypia-marquee-wrap').forEach((wrap) => {
-    const track = $('.ypia-marquee-track', wrap);
-    if (!track) return;
-    new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        track.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
-      });
-    }).observe(wrap);
-  });
-
-  // -------------------------------------------------------------------------
-  // 7. Calibrated Scroll Reveals, Editorial SplitText & Subtle Card Parallax
-  // -------------------------------------------------------------------------
-  onSeen(hold($$('[data-ypia-reveal]').filter(isBelowFold)), (els) => {
-    show(els);
-    gsap.fromTo(
-      els,
-      { y: 32, autoAlpha: 0 },
-      { y: 0, autoAlpha: 1, duration: 0.75, ease: 'power3.out', stagger: 0.07, clearProps: 'transform' }
+      sec,
+      { scale: 0.975, transformOrigin: '50% 0%' },
+      {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top 96%',
+          end: 'top 52%',
+          scrub: true
+        }
+      }
     );
   });
 
-  onSeen(hold($$('[data-ypia-pop]').filter(isBelowFold)), (els) => {
-    show(els);
-    gsap.fromTo(
-      els,
-      { y: 30, scale: 0.95, autoAlpha: 0 },
-      { y: 0, scale: 1, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }
-    );
-  });
-
+  // -------------------------------------------------------------------------
+  // 7. Editorial SplitText Masked Line Reveal
+  // -------------------------------------------------------------------------
   if (window.SplitText) {
     onSeen(
       hold($$('[data-ypia-split]').filter(isBelowFold)),
@@ -321,10 +408,10 @@
             autoSplit: true,
             onSplit: (self) =>
               gsap.from(self.lines, {
-                yPercent: 105,
-                duration: 0.72,
+                yPercent: 110,
+                duration: 0.78,
                 ease: 'power3.out',
-                stagger: 0.06
+                stagger: 0.07
               })
           });
         });
@@ -333,31 +420,64 @@
     );
   }
 
-  // Subtle scrubbed depth lift pada kartu eksposisi di bawah Hero (desktop)
-  const expoCards = $$('.nextra-hero-band .nextra-card');
-  if (expoCards.length) {
-    gsap.matchMedia().add('(min-width: 1024px)', () => {
-      expoCards.forEach((card, idx) => {
-        gsap.fromTo(
-          card,
-          { y: idx === 0 ? 28 : 44 },
-          {
-            y: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.nextra-hero-band',
-              start: 'top 92%',
-              end: 'top 35%',
-              scrub: true
-            }
-          }
-        );
-      });
+  // -------------------------------------------------------------------------
+  // 8. Codecuy-Style Interactive 5-Jenjang Showcase Panel Transition
+  // -------------------------------------------------------------------------
+  const unitPanel = $('#hero-unit-panel');
+  if (unitPanel) {
+    let firstLoad = true;
+    const panelObserver = new MutationObserver(() => {
+      if (firstLoad) {
+        firstLoad = false;
+        return;
+      }
+      gsap.fromTo(
+        unitPanel,
+        { y: 16, scale: 0.985, autoAlpha: 0.2 },
+        {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.42,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        }
+      );
     });
+    panelObserver.observe(unitPanel, { childList: true });
   }
 
   // -------------------------------------------------------------------------
-  // 8. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
+  // 9. Codecuy-Style Smooth FAQ Accordion & Auto-Pause Marquee
+  // -------------------------------------------------------------------------
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const detail = e.target;
+      if (!detail || !detail.matches || !detail.matches('details.faq-detail') || !detail.open) return;
+      const content = Array.from(detail.children).filter((el) => el.tagName !== 'SUMMARY');
+      if (!content.length) return;
+      gsap.fromTo(
+        content,
+        { y: -10, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.34, ease: 'power2.out', stagger: 0.04, clearProps: 'transform' }
+      );
+    },
+    true
+  );
+
+  $$('.ypia-marquee-wrap').forEach((wrap) => {
+    const track = $('.ypia-marquee-track', wrap);
+    if (!track) return;
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        track.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      });
+    }).observe(wrap);
+  });
+
+  // -------------------------------------------------------------------------
+  // 10. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
   // -------------------------------------------------------------------------
   $$('[data-ypia-steps]').forEach((track) => {
     const line = $('.ypia-steps-line', track);
@@ -366,7 +486,7 @@
 
     onNear(track, () => {
       const positions = steps.map((st) =>
-        Math.min(0.88, Math.max(0, st.offsetTop / (track.offsetHeight || 1)))
+        Math.min(0.86, Math.max(0, st.offsetTop / (track.offsetHeight || 1)))
       );
 
       const tl = gsap.timeline({
@@ -374,7 +494,7 @@
         scrollTrigger: {
           trigger: track,
           start: 'top 82%',
-          end: 'bottom 68%',
+          end: 'bottom 66%',
           scrub: true,
           invalidateOnRefresh: true
         }
@@ -390,8 +510,8 @@
       steps.forEach((step, idx) => {
         tl.fromTo(
           step,
-          { y: 28, scale: 0.97, autoAlpha: 0 },
-          { y: 0, scale: 1, autoAlpha: 1, ease: 'power3.out', duration: 0.18 },
+          { y: 36, scale: 0.95, autoAlpha: 0 },
+          { y: 0, scale: 1, autoAlpha: 1, ease: 'power3.out', duration: 0.2 },
           positions[idx]
         );
       });
@@ -399,7 +519,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 9. Desktop Fan-Out Scrub untuk Grid Dinamis (#unit-cards-grid & #profil-struktur-grid)
+  // 11. Desktop Fan-Out Scrub + Mobile Stagger untuk Grid Dinamis (#unit & #profil)
   // -------------------------------------------------------------------------
   const wiredFans = new WeakSet();
   const wireFanGrid = (wrap) => {
@@ -409,14 +529,16 @@
     wiredFans.add(wrap);
 
     onNear(wrap, () => {
-      gsap.matchMedia().add('(min-width: 900px)', () => {
+      const mm = gsap.matchMedia();
+      // Desktop: Fan-out scrub tegas
+      mm.add('(min-width: 900px)', () => {
         const computeOffsets = () => {
           const mid = wrap.offsetWidth / 2;
           return cards.map((card) => {
             const center = card.offsetLeft + card.offsetWidth / 2;
             return {
-              x: (mid - center) * 0.45,
-              r: ((center - mid) / (wrap.offsetWidth || 1)) * 6
+              x: (mid - center) * 0.55,
+              r: ((center - mid) / (wrap.offsetWidth || 1)) * 8
             };
           });
         };
@@ -425,8 +547,8 @@
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: wrap,
-            start: 'top 92%',
-            end: 'top 38%',
+            start: 'top 94%',
+            end: 'top 35%',
             scrub: true,
             invalidateOnRefresh: true,
             onRefreshInit: () => {
@@ -438,10 +560,29 @@
         cards.forEach((card, i) => {
           tl.fromTo(
             card,
-            { x: () => vals[i].x, rotation: () => vals[i].r, y: 48 },
-            { x: 0, rotation: 0, y: 0, ease: 'power2.inOut', duration: 1, clearProps: 'transform' },
+            { x: () => vals[i].x, rotation: () => vals[i].r, y: 64, autoAlpha: 0.5 },
+            { x: 0, rotation: 0, y: 0, autoAlpha: 1, ease: 'power2.inOut', duration: 1, clearProps: 'transform' },
             0
           );
+        });
+      });
+
+      // Mobile/Tablet: Staggered pop-up tegas saat masuk viewport
+      mm.add('(max-width: 899px)', () => {
+        gsap.set(cards, { y: 40, scale: 0.96, autoAlpha: 0 });
+        ScrollTrigger.batch(cards, {
+          start: 'top 90%',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              scale: 1,
+              autoAlpha: 1,
+              duration: 0.72,
+              ease: 'power3.out',
+              stagger: 0.08,
+              clearProps: 'transform'
+            })
         });
       });
     });
@@ -460,7 +601,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 10. Clip-Path Grow Card (Adaptasi Crumbo [data-grow])
+  // 12. Clip-Path Grow Card (Adaptasi Crumbo [data-grow])
   // -------------------------------------------------------------------------
   $$('[data-ypia-grow]').forEach((card) => {
     if (!isBelowFold(card)) return;
@@ -469,13 +610,13 @@
         scrollTrigger: {
           trigger: card,
           start: 'top 95%',
-          end: 'top 48%',
+          end: 'top 46%',
           scrub: true
         }
       });
       tl.fromTo(
         card,
-        { clipPath: 'inset(8% 10% 8% 10% round 32px)' },
+        { clipPath: 'inset(10% 12% 10% 12% round 34px)' },
         { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'power2.out', duration: 1 },
         0
       );
@@ -484,7 +625,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 11. Refresh setelah Web Fonts selesai dimuat
+  // 13. Refresh setelah Web Fonts selesai dimuat
   // -------------------------------------------------------------------------
   if (document.fonts && document.fonts.status !== 'loaded') {
     document.fonts.ready.then(() => {

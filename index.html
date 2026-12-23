@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="./assets/logo-ypia.jpg" />
   <link rel="stylesheet" href="./css/auralis.css" />
-  <link rel="stylesheet" href="./css/motion-ypia.css" />
+  <link rel="stylesheet" href="./css/motion-ypia.css?v=3" />
   <script>
     (function (d) {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -200,7 +200,7 @@
               </div>
             </div>
 
-            <!-- Tile Samping (4 Cols): Sorotan PPDB & Program Inti -->
+            <!-- Tile Samping (4 Cols): Sorotan PPDB + Ilustrasi Kampus Terpadu & Al-Qur'an -->
             <div class="ypia-tile ypia-tile-side">
               <div class="space-y-2.5">
                 <span class="badge-accent">PPDB TA 2026/2027</span>
@@ -209,7 +209,42 @@
                   Playgroup, TK Islam, SDIT, SMPIT, hingga SMAIT dengan Halaqah Al-Qur'an bersanad dan kurikulum sains terapan.
                 </p>
               </div>
-              <div class="space-y-3 pt-4 border-t border-hairline text-xs">
+
+              <!-- Ilustrasi Editorial Kampus Islam Terpadu & Mushaf -->
+              <div class="ypia-side-art" aria-hidden="true">
+                <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="160" cy="116" rx="134" ry="11" fill="var(--ypia-illus-blob)" opacity="0.65"/>
+                  <path d="M54 96C42 66 64 26 112 22C152 19 178 40 218 32C258 24 282 54 270 96Z" fill="var(--ypia-illus-accent-soft)"/>
+                  <!-- Gedung Sayap Kiri -->
+                  <rect x="44" y="64" width="60" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
+                  <rect x="54" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
+                  <rect x="74" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
+                  <rect x="54" y="96" width="32" height="8" rx="3" fill="var(--ypia-illus-accent-soft)"/>
+                  <!-- Gedung Utama + Kubah Modern -->
+                  <path d="M126 52C126 33 141 20 160 20C179 20 194 33 194 52H126Z" fill="var(--ypia-illus-accent)" opacity="0.22" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
+                  <line x1="160" y1="11" x2="160" y2="20" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="160" cy="9" r="3" fill="var(--ypia-illus-gold)"/>
+                  <rect x="112" y="52" width="96" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
+                  <!-- Gerbang Lengkungan Islami -->
+                  <path d="M144 114V84C144 74 152 67 160 67C168 67 176 74 176 84V114H144Z" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-accent)" stroke-width="1.8"/>
+                  <!-- Jendela Samping -->
+                  <rect x="122" y="68" width="12" height="16" rx="6" fill="var(--ypia-illus-blob)"/>
+                  <rect x="186" y="68" width="12" height="16" rx="6" fill="var(--ypia-illus-blob)"/>
+                  <!-- Gedung Sayap Kanan -->
+                  <rect x="216" y="64" width="60" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
+                  <rect x="226" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
+                  <rect x="246" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
+                  <rect x="226" y="96" width="32" height="8" rx="3" fill="var(--ypia-illus-gold-soft)"/>
+                  <!-- Mushaf / Buku Terbuka di Depan -->
+                  <path d="M132 104C142 98 152 99 160 105C168 99 178 98 188 104V117C178 112 168 113 160 118C152 113 142 112 132 117V104Z" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+                  <line x1="160" y1="105" x2="160" y2="118" stroke="var(--ypia-illus-ink)" stroke-width="1.6"/>
+                  <!-- Spark Geometris -->
+                  <path class="ypia-illus-pulse" d="M258 26L261 33L268 36L261 39L258 46L255 39L248 36L255 33L258 26Z" fill="var(--ypia-illus-gold)"/>
+                  <circle cx="72" cy="36" r="4" fill="var(--ypia-illus-accent)" opacity="0.7"/>
+                </svg>
+              </div>
+
+              <div class="space-y-2.5 pt-3 border-t border-hairline text-xs">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-ink-muted">Daya Tampung</span>
                   <strong class="font-mono text-ink-primary">462 Kursi (18 Rombel)</strong>
@@ -225,22 +260,69 @@
               </div>
             </div>
 
-            <!-- 3 Tile Bawah Bento -->
+            <!-- Tile Bawah 1: Akreditasi BAN-PDM + Ilustrasi Perisai Medali -->
             <div class="ypia-tile ypia-tile-sub">
-              <span class="typo-label-caps">Akreditasi BAN-PDM</span>
-              <div class="ypia-tile-metric">A (Unggul)</div>
+              <div class="ypia-sub-head">
+                <div class="space-y-1.5">
+                  <span class="typo-label-caps">Akreditasi BAN-PDM</span>
+                  <div class="ypia-tile-metric">A (Unggul)</div>
+                </div>
+                <div class="ypia-sub-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="24" r="20" fill="var(--ypia-illus-gold-soft)"/>
+                    <path d="M24 36L20 51L28 47L32 52V38" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M40 36L44 51L36 47L32 52V38" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M32 6L46 12V24C46 33 39.8 40.4 32 43C24.2 40.4 18 33 18 24V12L32 6Z" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M32 14L34.7 19.6L40.8 20.5L36.4 24.8L37.4 30.9L32 28L26.6 30.9L27.6 24.8L23.2 20.5L29.3 19.6L32 14Z" fill="var(--ypia-illus-gold)"/>
+                  </svg>
+                </div>
+              </div>
               <p class="text-xs text-ink-secondary">Standar mutu akademik &amp; tata kelola bersertifikat sejak 2015.</p>
             </div>
 
+            <!-- Tile Bawah 2: 5 Jenjang + Ilustrasi 5 Tangga Progres Akademik -->
             <div class="ypia-tile ypia-tile-sub">
-              <span class="typo-label-caps">Satuan Pendidikan</span>
-              <div class="ypia-tile-metric">5 Jenjang</div>
+              <div class="ypia-sub-head">
+                <div class="space-y-1.5">
+                  <span class="typo-label-caps">Satuan Pendidikan</span>
+                  <div class="ypia-tile-metric">5 Jenjang</div>
+                </div>
+                <div class="ypia-sub-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="38" width="8" height="12" rx="3" fill="var(--ypia-illus-blob)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
+                    <rect x="17" y="32" width="8" height="18" rx="3" fill="var(--ypia-illus-blob)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
+                    <rect x="28" y="25" width="8" height="25" rx="3" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
+                    <rect x="39" y="18" width="8" height="32" rx="3" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
+                    <rect x="50" y="11" width="8" height="39" rx="3" fill="var(--ypia-illus-accent)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
+                    <path d="M9 31C22 25 36 16 49 7" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M44 6H50V12" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
               <p class="text-xs text-ink-secondary">Pembinaan berkesinambungan dari usia dini hingga jenjang SMAIT.</p>
             </div>
 
+            <!-- Tile Bawah 3: Layanan Ustadzah Fatimah + Ilustrasi Dialog AI 24 Jam -->
             <a href="#konsultasi" class="ypia-tile ypia-tile-sub no-underline group">
-              <span class="typo-label-caps">Layanan Wali Murid 24 Jam</span>
-              <div class="ypia-tile-metric">Ustadzah Fatimah &rarr;</div>
+              <div class="ypia-sub-head">
+                <div class="space-y-1.5">
+                  <span class="typo-label-caps">Layanan Wali Murid 24 Jam</span>
+                  <div class="ypia-tile-metric">Ustadzah Fatimah &rarr;</div>
+                </div>
+                <div class="ypia-sub-art" aria-hidden="true">
+                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="10" width="38" height="26" rx="9" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.7"/>
+                    <path d="M16 36L12 44L23 36" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+                    <line x1="16" y1="20" x2="36" y2="20" stroke="var(--ypia-illus-muted)" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="16" y1="27" x2="29" y2="27" stroke="var(--ypia-illus-accent)" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="26" y="28" width="30" height="19" rx="7" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-accent)" stroke-width="1.6"/>
+                    <circle class="ypia-illus-pulse" cx="35" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
+                    <circle class="ypia-illus-pulse" cx="41" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
+                    <circle class="ypia-illus-pulse" cx="47" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
+                    <path d="M53 7L54.8 11.2L59 13L54.8 14.8L53 19L51.2 14.8L47 13L51.2 11.2L53 7Z" fill="var(--ypia-illus-gold)"/>
+                  </svg>
+                </div>
+              </div>
               <p class="text-xs text-ink-secondary">Tanya rincian biaya, gelombang PPDB, dan syarat berkas secara langsung.</p>
             </a>
           </div>
@@ -1223,6 +1305,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script defer src="./js/motion-ypia.js"></script>
+  <script defer src="./js/motion-ypia.js?v=3"></script>
 </body>
 </html>

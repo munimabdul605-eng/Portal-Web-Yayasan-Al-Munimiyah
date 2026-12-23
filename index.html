@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="./assets/logo-ypia.jpg" />
   <link rel="stylesheet" href="./css/auralis.css" />
-  <link rel="stylesheet" href="./css/motion-ypia.css?v=3" />
+  <link rel="stylesheet" href="./css/motion-ypia.css?v=5" />
   <script>
     (function (d) {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -329,6 +329,46 @@
         </div>
       </div>
 
+      <!-- Pita Sorotan Ganda Berlawanan Arah (Dual-Row Marquee adaptasi Codecuy) -->
+      <div class="ypia-marquee-stack" aria-label="Ringkasan keunggulan dan jenjang Yayasan Pendidikan Islam Al-Mun'imiyah">
+        <div class="ypia-marquee-wrap" data-dir="left">
+          <div class="ypia-marquee-track">
+            <div class="ypia-marquee-group">
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Terakreditasi A (Unggul) BAN-PDM</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Halaqah Al-Qur'an Bersanad (Rasio 1 : 10 s.d. 12)</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>5 Jenjang Terpadu: Playgroup &ndash; SMAIT</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Daya Tampung 462 Kursi (18 Rombel)</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Kampus Terpadu Arcamanik, Kota Bandung</span>
+            </div>
+            <div class="ypia-marquee-group" aria-hidden="true">
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Terakreditasi A (Unggul) BAN-PDM</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Halaqah Al-Qur'an Bersanad (Rasio 1 : 10 s.d. 12)</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>5 Jenjang Terpadu: Playgroup &ndash; SMAIT</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Daya Tampung 462 Kursi (18 Rombel)</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Kampus Terpadu Arcamanik, Kota Bandung</span>
+            </div>
+          </div>
+        </div>
+        <div class="ypia-marquee-wrap" data-dir="right">
+          <div class="ypia-marquee-track">
+            <div class="ypia-marquee-group">
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Playgroup &amp; TK Islam Terpadu</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>SDIT &bull; SMPIT &bull; SMAIT Al-Mun'imiyah</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Pembayaran Satu Pintu VA Bank Syariah</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Layanan Ustadzah Fatimah Online 24 Jam</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>SK Kemenkumham RI Tahun 2015</span>
+            </div>
+            <div class="ypia-marquee-group" aria-hidden="true">
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Playgroup &amp; TK Islam Terpadu</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>SDIT &bull; SMPIT &bull; SMAIT Al-Mun'imiyah</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Pembayaran Satu Pintu VA Bank Syariah</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Layanan Ustadzah Fatimah Online 24 Jam</span>
+              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>SK Kemenkumham RI Tahun 2015</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Pita Eksposisi Nextra: Eksplorasi Interaktif Jenjang + Ikhtisar Kelembagaan -->
       <div class="nextra-hero-band">
         <div class="container-1100">
@@ -349,8 +389,14 @@
                 </div>
               </div>
 
-              <div id="hero-unit-panel" class="sub-surface p-5 sm:p-6 space-y-4" role="tabpanel" aria-live="polite">
-                <div class="text-xs text-ink-muted">Memuat ringkasan satuan pendidikan...</div>
+              <div class="ypia-preview-frame">
+                <div class="ypia-preview-bar" aria-hidden="true">
+                  <div class="ypia-preview-dots"><span></span><span></span><span></span></div>
+                  <span>Pratinjau Interaktif &middot; Kurikulum &amp; Target Hafalan</span>
+                </div>
+                <div id="hero-unit-panel" class="sub-surface p-5 sm:p-6 space-y-4" role="tabpanel" aria-live="polite">
+                  <div class="text-xs text-ink-muted">Memuat ringkasan satuan pendidikan...</div>
+                </div>
               </div>
             </div>
 
@@ -1305,6 +1351,6 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script defer src="./js/motion-ypia.js?v=3"></script>
+  <script defer src="./js/motion-ypia.js?v=5"></script>
 </body>
 </html>

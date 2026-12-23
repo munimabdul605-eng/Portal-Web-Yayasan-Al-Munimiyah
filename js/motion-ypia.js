@@ -1,5 +1,5 @@
 /**
- * YPIA × Codecuy Organic Shapes + Sticky Stacking Deck Engine (v17)
+ * YPIA × Codecuy Organic Shapes + Sticky Stacking Deck Engine (v18)
  * Fitur inti (jalan mulus di HP & Desktop):
  *  1. Lenis Smooth Scroll + ignoreMobileResize (bebas loncat di HP)
  *  2. Organic Blob Hero Entrance + Scroll-Linked Blob Morph & Image Parallax
@@ -140,7 +140,7 @@
     if (nextBand) {
       gsap.fromTo(
         nextBand,
-        { y: 40, autoAlpha: 0.15 },
+        { y: 24, autoAlpha: 0.85 },
         {
           y: 0,
           autoAlpha: 1,
@@ -273,28 +273,44 @@
     }
   });
 
-  // 5. Universal Batch Reveal untuk semua kartu, struktur pimpinan, & tabel biaya
-  const below = (el) => el.getBoundingClientRect().top > window.innerHeight * 0.94;
-  const revealTargets = $$('.reveal-on-scroll, .reveal-text')
-    .filter((el) => !el.closest('#unit-cards-grid') && !el.closest('[data-ypia-steps]'))
-    .filter(below);
-
-  if (revealTargets.length) {
-    gsap.set(revealTargets, { y: 30, autoAlpha: 0 });
-    ScrollTrigger.batch(revealTargets, {
-      start: 'top 90%',
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
+  // 5. Bulletproof Reveal Engine (mustahil stuck opacity: 0 walau di-flick/lompat cepat)
+  const pendingReveals = new Set();
+  const sweepReveals = () => {
+    const vh = window.innerHeight || 800;
+    let delayIdx = 0;
+    pendingReveals.forEach((el) => {
+      if (el.getBoundingClientRect().top <= vh + 40) {
+        pendingReveals.delete(el);
+        gsap.to(el, {
           y: 0,
-          autoAlpha: 1,
-          duration: 0.68,
+          opacity: 1,
+          duration: 0.5,
+          delay: Math.min(delayIdx * 0.04, 0.24),
           ease: 'power3.out',
-          stagger: 0.07,
-          clearProps: 'transform'
-        })
+          overwrite: 'auto',
+          clearProps: 'transform,opacity'
+        });
+        delayIdx++;
+      }
     });
-  }
+  };
+  window.addEventListener('scroll', sweepReveals, { passive: true });
+
+  const revealBatch = (targets, yOffset = 22) => {
+    targets.forEach((el) => {
+      if (el.dataset.ypiaRevWired) return;
+      el.dataset.ypiaRevWired = '1';
+      if (el.getBoundingClientRect().top > (window.innerHeight || 800) * 0.96) {
+        gsap.set(el, { y: yOffset, opacity: 0.01 });
+        pendingReveals.add(el);
+      }
+    });
+    sweepReveals();
+  };
+
+  const revealTargets = $$('.reveal-on-scroll, .reveal-text')
+    .filter((el) => !el.closest('#unit-cards-grid') && !el.closest('[data-ypia-steps]') && !el.closest('#profil-struktur-grid'));
+  revealBatch(revealTargets, 22);
 
   const wireDynamicBatch = (id, childSel) => {
     const wrap = document.getElementById(id);
@@ -303,28 +319,13 @@
       const items = $$(childSel, wrap);
       if (items.length < 2 || wrap.dataset.ypiaWired) return;
       wrap.dataset.ypiaWired = '1';
-      gsap.set(items, { y: 26, autoAlpha: 0 });
-      ScrollTrigger.batch(items, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.62,
-            ease: 'power3.out',
-            stagger: 0.06,
-            clearProps: 'transform'
-          })
-      });
+      revealBatch(items, 18);
+      ScrollTrigger.refresh();
     };
     run();
     const mo = new MutationObserver(() => {
       run();
-      if (wrap.dataset.ypiaWired) {
-        mo.disconnect();
-        ScrollTrigger.refresh();
-      }
+      if (wrap.dataset.ypiaWired) mo.disconnect();
     });
     mo.observe(wrap, { childList: true });
   };

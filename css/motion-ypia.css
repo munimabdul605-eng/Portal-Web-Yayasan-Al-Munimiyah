@@ -1,0 +1,365 @@
+/* ==========================================================================
+   YPIA × Crumbo Motion, Bento Grid & Scroll Choreography Layer
+   Letakkan di: ./css/motion-ypia.css (dimuat tepat setelah ./css/auralis.css)
+   Mempertahankan palet Light/Dark Nextra YPIA + 5 section resmi.
+   ========================================================================== */
+
+:root {
+  --ypia-gap: clamp(10px, 1.15vw, 16px);
+  --ypia-pad: clamp(18px, 2.2vw, 32px);
+  --ypia-r-tile: clamp(20px, 2.2vw, 30px);
+  --ypia-ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+  --ypia-bento-main-bg: #111113;
+  --ypia-bento-main-ink: #fafafa;
+  --ypia-bento-soft-bg: var(--bg-surface);
+  --ypia-bento-tint-bg: var(--bg-band);
+}
+
+html.dark {
+  --ypia-bento-main-bg: #141418;
+  --ypia-bento-main-ink: #fafafa;
+}
+
+/* --------------------------------------------------------------------------
+   1. Yield Legacy CSS Reveals & Hero Transform saat GSAP Motion Aktif
+   -------------------------------------------------------------------------- */
+html.motion .reveal-on-scroll.reveal-ready:not(.is-visible),
+html.motion .reveal-text.reveal-ready:not(.is-visible) {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  transition: none;
+}
+
+html.motion .hero-depth-stage {
+  transform: none !important;
+  opacity: 1 !important;
+  will-change: auto;
+}
+
+html.motion .pre {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Lenis Recommended Base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Bento Grid + Scroll-Driven Expand Stage (Adaptasi Crumbo .hero)
+   -------------------------------------------------------------------------- */
+.ypia-hero {
+  position: relative;
+  background-color: var(--bg-canvas);
+}
+
+html.motion .ypia-hero {
+  min-height: 155vh;
+}
+
+.ypia-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: calc(100svh - 72px);
+  padding: clamp(14px, 2vw, 24px) clamp(14px, 2.4vw, 28px) clamp(24px, 3vw, 40px);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+html.motion .ypia-hero-stage {
+  position: sticky;
+  top: var(--stick, 72px);
+}
+
+/* Lapisan flood yang melebar dari kartu utama menjadi full-bleed saat scroll */
+.ypia-flood {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--ypia-bento-main-bg);
+  opacity: 0;
+  will-change: clip-path, opacity;
+}
+
+html.motion .ypia-flood {
+  opacity: 1;
+}
+
+.ypia-bento {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(110px, auto);
+  gap: var(--ypia-gap);
+  align-content: stretch;
+}
+
+.ypia-tile {
+  position: relative;
+  border-radius: var(--ypia-r-tile);
+  border: 1px solid var(--border-subtle);
+  background: var(--ypia-bento-soft-bg);
+  padding: var(--ypia-pad);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ypia-tile:hover {
+  border-color: var(--border-strong);
+}
+
+/* Tile Utama (Kiri/Tengah 8 kolom): Foto Kampus + Headline + CTA */
+.ypia-tile-main {
+  grid-column: span 12;
+  min-height: clamp(360px, 52vh, 520px);
+  background: var(--ypia-bento-main-bg);
+  color: var(--ypia-bento-main-ink);
+  border-color: rgba(255, 255, 255, 0.1);
+  justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+  .ypia-tile-main {
+    grid-column: span 8;
+    grid-row: span 2;
+  }
+}
+
+.ypia-tile-main-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ypia-tile-main-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  transform: scale(1.04);
+  will-change: transform;
+}
+
+.ypia-tile-main-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(9, 9, 11, 0.65) 0%, rgba(9, 9, 11, 0.48) 45%, rgba(9, 9, 11, 0.88) 100%);
+}
+
+.ypia-tile-main-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 100%;
+}
+
+.ypia-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(250, 250, 250, 0.85);
+}
+
+.ypia-hero-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+}
+
+.ypia-hero-title {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.85rem, 3.8vw, 3.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ypia-hero-title .ypia-fit {
+  display: block;
+  will-change: transform;
+}
+
+.ypia-hero-copy {
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  line-height: 1.65;
+  color: rgba(244, 244, 245, 0.86);
+  max-width: 58ch;
+}
+
+.ypia-tile-main .btn-with-icon {
+  background: #ffffff;
+  color: #09090b;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ypia-tile-main .btn-with-icon .btn-icon-circle {
+  background: #09090b;
+  color: #ffffff;
+}
+
+.ypia-tile-main .btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.ypia-tile-main .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Tile Kanan Atas (4 kolom): Highlight Status PPDB & Daya Tampung */
+.ypia-tile-side {
+  grid-column: span 12;
+  background: var(--bg-surface);
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ypia-tile-side {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ypia-tile-side {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+}
+
+/* 3 Tile Bawah (masing-masing 4 kolom di desktop) */
+.ypia-tile-sub {
+  grid-column: span 12;
+  background: var(--ypia-bento-tint-bg);
+  padding: clamp(16px, 1.8vw, 24px);
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .ypia-tile-sub {
+    grid-column: span 4;
+  }
+}
+
+.ypia-tile-metric {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Scrubbed PPDB Timeline Line (Adaptasi Crumbo .steps)
+   -------------------------------------------------------------------------- */
+.ypia-steps-track {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.ypia-steps-rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.45rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+}
+
+.ypia-steps-line {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.45rem;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--text-primary);
+  will-change: clip-path;
+}
+
+.ypia-step {
+  position: relative;
+  will-change: transform, opacity;
+}
+
+.ypia-step::before {
+  content: '';
+  position: absolute;
+  left: -1.6rem;
+  top: 1.15rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 2px solid var(--text-primary);
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   4. Clip-Path Grow & Fan-Out Card Helpers
+   -------------------------------------------------------------------------- */
+[data-ypia-grow] {
+  will-change: clip-path;
+}
+
+[data-ypia-fan] > * {
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   5. Reduced Motion Safety
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.motion .ypia-hero {
+    min-height: auto;
+  }
+  html.motion .ypia-hero-stage {
+    position: relative;
+    top: 0;
+  }
+  .ypia-flood {
+    display: none;
+  }
+  .pre {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}

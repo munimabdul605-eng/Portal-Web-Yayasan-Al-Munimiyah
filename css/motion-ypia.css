@@ -1,7 +1,7 @@
 /* ==========================================================================
-   YPIA × Crumbo Motion, Bento Grid & Scroll Choreography Layer (v2)
+   YPIA × Crumbo Motion, Bento Grid & Scroll Choreography Layer (v3)
    Letakkan di: ./css/motion-ypia.css (dimuat tepat setelah ./css/auralis.css)
-   Mempertahankan palet Light/Dark Nextra YPIA + 5 section resmi.
+   Mempertahankan palet Light/Dark Nextra YPIA + 5 section resmi + ilustrasi Bento.
    ========================================================================== */
 
 :root {
@@ -13,11 +13,31 @@
   --ypia-bento-main-ink: #fafafa;
   --ypia-bento-soft-bg: var(--bg-surface);
   --ypia-bento-tint-bg: var(--bg-band);
+
+  /* Token warna ilustrasi editorial Bento (Light Mode) */
+  --ypia-illus-surface: #f4f4f5;
+  --ypia-illus-blob: #e4e4e7;
+  --ypia-illus-ink: #18181b;
+  --ypia-illus-muted: #71717a;
+  --ypia-illus-accent: #059669;
+  --ypia-illus-accent-soft: rgba(5, 150, 105, 0.14);
+  --ypia-illus-gold: #d97706;
+  --ypia-illus-gold-soft: rgba(217, 119, 6, 0.15);
 }
 
 html.dark {
   --ypia-bento-main-bg: #141418;
   --ypia-bento-main-ink: #fafafa;
+
+  /* Token warna ilustrasi editorial Bento (Dark Mode) */
+  --ypia-illus-surface: #1f1f24;
+  --ypia-illus-blob: #27272e;
+  --ypia-illus-ink: #f4f4f5;
+  --ypia-illus-muted: #a1a1aa;
+  --ypia-illus-accent: #34d399;
+  --ypia-illus-accent-soft: rgba(52, 211, 153, 0.16);
+  --ypia-illus-gold: #fbbf24;
+  --ypia-illus-gold-soft: rgba(251, 191, 36, 0.16);
 }
 
 /* --------------------------------------------------------------------------
@@ -58,7 +78,6 @@ html.lenis body {
 
 /* --------------------------------------------------------------------------
    2. Hero Bento Grid + Scroll-Driven Expand Stage (Desktop >= 1024px)
-   Di mobile/tablet (< 1024px), Bento Grid tampil rapi tanpa sticky scroll.
    -------------------------------------------------------------------------- */
 .ypia-hero {
   position: relative;
@@ -74,7 +93,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Lapisan flood hanya aktif pada mode desktop scroll-expand */
 .ypia-flood {
   position: absolute;
   inset: 0;
@@ -227,7 +245,7 @@ html.lenis body {
   max-width: 58ch;
 }
 
-/* Fix kontras tombol CTA Hero di Light & Dark Mode (mengalahkan !important auralis.css) */
+/* Kontras tombol CTA Hero di Light & Dark Mode */
 .ypia-tile-main .btn-with-icon {
   background-color: #ffffff !important;
   color: #09090b !important;
@@ -255,11 +273,11 @@ html.lenis body {
   background: rgba(255, 255, 255, 0.22) !important;
 }
 
-/* Tile Kanan Atas (4 kolom desktop): Highlight Status PPDB & Program Inti */
+/* Tile Kanan Atas (4 kolom desktop): Highlight Status PPDB & Ilustrasi Kampus */
 .ypia-tile-side {
   grid-column: span 12;
   background: var(--bg-surface);
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 @media (min-width: 768px) {
@@ -275,12 +293,35 @@ html.lenis body {
   }
 }
 
-/* 3 Tile Bawah (masing-masing 4 kolom di tablet/desktop) */
+.ypia-side-art {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  background: var(--ypia-illus-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.65rem 0.75rem 0.4rem;
+  overflow: hidden;
+  transition: transform 0.35s var(--ypia-ease-pop), border-color 0.25s ease;
+}
+
+.ypia-side-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 126px;
+}
+
+.ypia-tile-side:hover .ypia-side-art {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+/* 3 Tile Bawah dengan Ilustrasi Editorial di Sisi Kanan */
 .ypia-tile-sub {
   grid-column: span 12;
   background: var(--ypia-bento-tint-bg);
-  padding: clamp(16px, 1.8vw, 24px);
-  gap: 0.75rem;
+  padding: clamp(16px, 1.8vw, 22px);
+  gap: 0.65rem;
 }
 
 @media (min-width: 768px) {
@@ -289,13 +330,55 @@ html.lenis body {
   }
 }
 
+.ypia-sub-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ypia-sub-art {
+  flex-shrink: 0;
+  width: 68px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  transition: transform 0.35s var(--ypia-ease-pop), border-color 0.25s ease;
+}
+
+.ypia-sub-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ypia-tile-sub:hover .ypia-sub-art {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--border-strong);
+}
+
 .ypia-tile-metric {
   font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
-  line-height: 1.05;
+  font-size: clamp(1.38rem, 2.1vw, 1.95rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text-primary);
+}
+
+@keyframes ypiaPulseSoft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.92); }
+}
+
+.ypia-illus-pulse {
+  transform-origin: center;
+  animation: ypiaPulseSoft 2.6s ease-in-out infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -389,6 +472,9 @@ html.lenis body {
   }
   .ypia-flood {
     display: none;
+  }
+  .ypia-illus-pulse {
+    animation: none;
   }
   .pre {
     opacity: 1 !important;

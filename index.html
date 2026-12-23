@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="./assets/logo-ypia.jpg" />
   <link rel="stylesheet" href="./css/auralis.css" />
-  <link rel="stylesheet" href="./css/motion-ypia.css?v=5" />
+  <link rel="stylesheet" href="./css/motion-ypia.css?v=17" />
   <script>
     (function (d) {
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -149,223 +149,52 @@
          A. BERANDA (Nextra Hero Tipografi Lapang + Pita Eksposisi Interaktif)
          =================================================================== -->
     <section id="beranda" class="section-canvas !pt-0 !pb-0">
-      <div class="ypia-hero">
-        <div class="ypia-hero-stage" data-ypia-stick>
-          <div class="ypia-flood" aria-hidden="true"></div>
-          <div class="ypia-bento">
-            <!-- Tile Utama (8 Cols): Foto Kampus + Headline + CTA -->
-            <div class="ypia-tile ypia-tile-main">
-              <div class="ypia-tile-main-bg" aria-hidden="true">
+      <div class="ypia-hero-portal">
+        <div class="ypia-hero-sticky">
+          <div class="ypia-hero-ambient" aria-hidden="true">
+            <img src="https://images.pexels.com/photos/33922045/pexels-photo-33922045.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="eager" decoding="async" />
+          </div>
+          <div class="ypia-hero-shape">
+        <div class="ypia-hero-shell">
+          <div class="ypia-hero-bg" aria-hidden="true"></div>
+          <div class="ypia-hero-copy-col">
+            <h1 class="ypia-hero-title">Yayasan Pendidikan Islam Al-Mun'imiyah</h1>
+            <p id="hero-visi" class="ypia-hero-lead">
+              Pendidikan Islam terpadu lima jenjang di Bandung yang memadukan tahfidz Al-Qur'an bersanad, akhlak mulia, dan sains modern.
+            </p>
+            <div class="ypia-hero-actions">
+              <a href="#ppdb" class="btn-with-icon group no-underline">
+                <span class="relative z-10 whitespace-nowrap">Pendaftaran Siswa Baru</span>
+                <div class="btn-icon-circle" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </div>
+              </a>
+            </div>
+            <p class="ypia-hero-meta">
+              Terakreditasi A (Unggul) BAN-PDM &middot; <span id="hero-sk">SK Kemenkumham RI No. AHU-0019283.AH.01.04.Tahun 2015</span>
+            </p>
+          </div>
+
+          <div class="ypia-blob-stage">
+            <div class="relative w-full max-w-[360px]">
+              <div class="ypia-blob-ring" aria-hidden="true"></div>
+              <div class="ypia-blob-frame">
                 <img
                   src="./assets/hero-classroom.jpg"
-                  alt=""
+                  alt="Suasana belajar Yayasan Pendidikan Islam Al-Mun'imiyah"
                   width="736"
                   height="736"
                   fetchpriority="high"
                   decoding="async"
                 />
               </div>
-              <div class="ypia-tile-main-content">
-                <p class="ypia-hero-kicker">
-                  <span class="ypia-hero-kicker-dot" aria-hidden="true"></span>
-                  <span>Terakreditasi A (Unggul) BAN-PDM &middot; <span id="hero-sk" class="font-semibold text-white">SK Kemenkumham RI No. AHU-0019283.AH.01.04.Tahun 2015</span></span>
-                </p>
-
-                <div class="space-y-4">
-                  <h1 class="ypia-hero-title">
-                    <span class="ypia-fit">YAYASAN PENDIDIKAN ISLAM</span>
-                    <span class="ypia-fit">AL-MUN'IMIYAH</span>
-                  </h1>
-                  <p id="hero-visi" class="ypia-hero-copy">
-                    Menjadi lembaga pendidikan Islam terpadu unggulan yang melahirkan generasi penghafal Al-Qur'an bersanad, berakhlak mulia, serta menguasai sains dan teknologi modern.
-                  </p>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                  <a href="#ppdb" class="btn-with-icon group no-underline">
-                    <span class="relative z-10 whitespace-nowrap">
-                      Pendaftaran Siswa Baru
-                    </span>
-                    <div class="btn-icon-circle" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                      </svg>
-                    </div>
-                  </a>
-                  <a href="#konsultasi" class="btn-secondary !px-5">
-                    <span>Konsultasi Layanan</span>
-                  </a>
-                </div>
-              </div>
             </div>
-
-            <!-- Tile Samping (4 Cols): Sorotan PPDB + Ilustrasi Kampus Terpadu & Al-Qur'an -->
-            <div class="ypia-tile ypia-tile-side">
-              <div class="space-y-2.5">
-                <span class="badge-accent">PPDB TA 2026/2027</span>
-                <h2 class="typo-h3">Lima Jenjang Terpadu dalam Satu Kampus</h2>
-                <p class="text-xs leading-relaxed text-ink-secondary">
-                  Playgroup, TK Islam, SDIT, SMPIT, hingga SMAIT dengan Halaqah Al-Qur'an bersanad dan kurikulum sains terapan.
-                </p>
-              </div>
-
-              <!-- Ilustrasi Editorial Kampus Islam Terpadu & Mushaf -->
-              <div class="ypia-side-art" aria-hidden="true">
-                <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <ellipse cx="160" cy="116" rx="134" ry="11" fill="var(--ypia-illus-blob)" opacity="0.65"/>
-                  <path d="M54 96C42 66 64 26 112 22C152 19 178 40 218 32C258 24 282 54 270 96Z" fill="var(--ypia-illus-accent-soft)"/>
-                  <!-- Gedung Sayap Kiri -->
-                  <rect x="44" y="64" width="60" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
-                  <rect x="54" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
-                  <rect x="74" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
-                  <rect x="54" y="96" width="32" height="8" rx="3" fill="var(--ypia-illus-accent-soft)"/>
-                  <!-- Gedung Utama + Kubah Modern -->
-                  <path d="M126 52C126 33 141 20 160 20C179 20 194 33 194 52H126Z" fill="var(--ypia-illus-accent)" opacity="0.22" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
-                  <line x1="160" y1="11" x2="160" y2="20" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round"/>
-                  <circle cx="160" cy="9" r="3" fill="var(--ypia-illus-gold)"/>
-                  <rect x="112" y="52" width="96" height="62" rx="10" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
-                  <!-- Gerbang Lengkungan Islami -->
-                  <path d="M144 114V84C144 74 152 67 160 67C168 67 176 74 176 84V114H144Z" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-accent)" stroke-width="1.8"/>
-                  <!-- Jendela Samping -->
-                  <rect x="122" y="68" width="12" height="16" rx="6" fill="var(--ypia-illus-blob)"/>
-                  <rect x="186" y="68" width="12" height="16" rx="6" fill="var(--ypia-illus-blob)"/>
-                  <!-- Gedung Sayap Kanan -->
-                  <rect x="216" y="64" width="60" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8"/>
-                  <rect x="226" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
-                  <rect x="246" y="76" width="12" height="14" rx="3" fill="var(--ypia-illus-blob)"/>
-                  <rect x="226" y="96" width="32" height="8" rx="3" fill="var(--ypia-illus-gold-soft)"/>
-                  <!-- Mushaf / Buku Terbuka di Depan -->
-                  <path d="M132 104C142 98 152 99 160 105C168 99 178 98 188 104V117C178 112 168 113 160 118C152 113 142 112 132 117V104Z" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-                  <line x1="160" y1="105" x2="160" y2="118" stroke="var(--ypia-illus-ink)" stroke-width="1.6"/>
-                  <!-- Spark Geometris -->
-                  <path class="ypia-illus-pulse" d="M258 26L261 33L268 36L261 39L258 46L255 39L248 36L255 33L258 26Z" fill="var(--ypia-illus-gold)"/>
-                  <circle cx="72" cy="36" r="4" fill="var(--ypia-illus-accent)" opacity="0.7"/>
-                </svg>
-              </div>
-
-              <div class="space-y-2.5 pt-3 border-t border-hairline text-xs">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-ink-muted">Daya Tampung</span>
-                  <strong class="font-mono text-ink-primary">462 Kursi (18 Rombel)</strong>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-ink-muted">Rasio Halaqah</span>
-                  <strong class="text-accent-brand">1 : 10 s.d. 12</strong>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-ink-muted">Kampus</span>
-                  <strong class="text-ink-primary">Arcamanik, Bandung</strong>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tile Bawah 1: Akreditasi BAN-PDM + Ilustrasi Perisai Medali -->
-            <div class="ypia-tile ypia-tile-sub">
-              <div class="ypia-sub-head">
-                <div class="space-y-1.5">
-                  <span class="typo-label-caps">Akreditasi BAN-PDM</span>
-                  <div class="ypia-tile-metric">A (Unggul)</div>
-                </div>
-                <div class="ypia-sub-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="32" cy="24" r="20" fill="var(--ypia-illus-gold-soft)"/>
-                    <path d="M24 36L20 51L28 47L32 52V38" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
-                    <path d="M40 36L44 51L36 47L32 52V38" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
-                    <path d="M32 6L46 12V24C46 33 39.8 40.4 32 43C24.2 40.4 18 33 18 24V12L32 6Z" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.8" stroke-linejoin="round"/>
-                    <path d="M32 14L34.7 19.6L40.8 20.5L36.4 24.8L37.4 30.9L32 28L26.6 30.9L27.6 24.8L23.2 20.5L29.3 19.6L32 14Z" fill="var(--ypia-illus-gold)"/>
-                  </svg>
-                </div>
-              </div>
-              <p class="text-xs text-ink-secondary">Standar mutu akademik &amp; tata kelola bersertifikat sejak 2015.</p>
-            </div>
-
-            <!-- Tile Bawah 2: 5 Jenjang + Ilustrasi 5 Tangga Progres Akademik -->
-            <div class="ypia-tile ypia-tile-sub">
-              <div class="ypia-sub-head">
-                <div class="space-y-1.5">
-                  <span class="typo-label-caps">Satuan Pendidikan</span>
-                  <div class="ypia-tile-metric">5 Jenjang</div>
-                </div>
-                <div class="ypia-sub-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="6" y="38" width="8" height="12" rx="3" fill="var(--ypia-illus-blob)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
-                    <rect x="17" y="32" width="8" height="18" rx="3" fill="var(--ypia-illus-blob)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
-                    <rect x="28" y="25" width="8" height="25" rx="3" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
-                    <rect x="39" y="18" width="8" height="32" rx="3" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
-                    <rect x="50" y="11" width="8" height="39" rx="3" fill="var(--ypia-illus-accent)" stroke="var(--ypia-illus-ink)" stroke-width="1.5"/>
-                    <path d="M9 31C22 25 36 16 49 7" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M44 6H50V12" stroke="var(--ypia-illus-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-              </div>
-              <p class="text-xs text-ink-secondary">Pembinaan berkesinambungan dari usia dini hingga jenjang SMAIT.</p>
-            </div>
-
-            <!-- Tile Bawah 3: Layanan Ustadzah Fatimah + Ilustrasi Dialog AI 24 Jam -->
-            <a href="#konsultasi" class="ypia-tile ypia-tile-sub no-underline group">
-              <div class="ypia-sub-head">
-                <div class="space-y-1.5">
-                  <span class="typo-label-caps">Layanan Wali Murid 24 Jam</span>
-                  <div class="ypia-tile-metric">Ustadzah Fatimah &rarr;</div>
-                </div>
-                <div class="ypia-sub-art" aria-hidden="true">
-                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="8" y="10" width="38" height="26" rx="9" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.7"/>
-                    <path d="M16 36L12 44L23 36" fill="var(--bg-surface)" stroke="var(--ypia-illus-ink)" stroke-width="1.7" stroke-linejoin="round"/>
-                    <line x1="16" y1="20" x2="36" y2="20" stroke="var(--ypia-illus-muted)" stroke-width="2.2" stroke-linecap="round"/>
-                    <line x1="16" y1="27" x2="29" y2="27" stroke="var(--ypia-illus-accent)" stroke-width="2.2" stroke-linecap="round"/>
-                    <rect x="26" y="28" width="30" height="19" rx="7" fill="var(--ypia-illus-accent-soft)" stroke="var(--ypia-illus-accent)" stroke-width="1.6"/>
-                    <circle class="ypia-illus-pulse" cx="35" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
-                    <circle class="ypia-illus-pulse" cx="41" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
-                    <circle class="ypia-illus-pulse" cx="47" cy="37.5" r="2.3" fill="var(--ypia-illus-accent)"/>
-                    <path d="M53 7L54.8 11.2L59 13L54.8 14.8L53 19L51.2 14.8L47 13L51.2 11.2L53 7Z" fill="var(--ypia-illus-gold)"/>
-                  </svg>
-                </div>
-              </div>
-              <p class="text-xs text-ink-secondary">Tanya rincian biaya, gelombang PPDB, dan syarat berkas secara langsung.</p>
-            </a>
           </div>
         </div>
       </div>
-
-      <!-- Pita Sorotan Ganda Berlawanan Arah (Dual-Row Marquee adaptasi Codecuy) -->
-      <div class="ypia-marquee-stack" aria-label="Ringkasan keunggulan dan jenjang Yayasan Pendidikan Islam Al-Mun'imiyah">
-        <div class="ypia-marquee-wrap" data-dir="left">
-          <div class="ypia-marquee-track">
-            <div class="ypia-marquee-group">
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Terakreditasi A (Unggul) BAN-PDM</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Halaqah Al-Qur'an Bersanad (Rasio 1 : 10 s.d. 12)</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>5 Jenjang Terpadu: Playgroup &ndash; SMAIT</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Daya Tampung 462 Kursi (18 Rombel)</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot" aria-hidden="true"></span>Kampus Terpadu Arcamanik, Kota Bandung</span>
-            </div>
-            <div class="ypia-marquee-group" aria-hidden="true">
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Terakreditasi A (Unggul) BAN-PDM</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Halaqah Al-Qur'an Bersanad (Rasio 1 : 10 s.d. 12)</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>5 Jenjang Terpadu: Playgroup &ndash; SMAIT</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Daya Tampung 462 Kursi (18 Rombel)</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot"></span>Kampus Terpadu Arcamanik, Kota Bandung</span>
-            </div>
-          </div>
-        </div>
-        <div class="ypia-marquee-wrap" data-dir="right">
-          <div class="ypia-marquee-track">
-            <div class="ypia-marquee-group">
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Playgroup &amp; TK Islam Terpadu</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>SDIT &bull; SMPIT &bull; SMAIT Al-Mun'imiyah</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Pembayaran Satu Pintu VA Bank Syariah</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>Layanan Ustadzah Fatimah Online 24 Jam</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold" aria-hidden="true"></span>SK Kemenkumham RI Tahun 2015</span>
-            </div>
-            <div class="ypia-marquee-group" aria-hidden="true">
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Playgroup &amp; TK Islam Terpadu</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>SDIT &bull; SMPIT &bull; SMAIT Al-Mun'imiyah</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Pembayaran Satu Pintu VA Bank Syariah</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>Layanan Ustadzah Fatimah Online 24 Jam</span>
-              <span class="ypia-marquee-pill"><span class="ypia-marquee-dot ypia-marquee-dot--gold"></span>SK Kemenkumham RI Tahun 2015</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -389,14 +218,8 @@
                 </div>
               </div>
 
-              <div class="ypia-preview-frame">
-                <div class="ypia-preview-bar" aria-hidden="true">
-                  <div class="ypia-preview-dots"><span></span><span></span><span></span></div>
-                  <span>Pratinjau Interaktif &middot; Kurikulum &amp; Target Hafalan</span>
-                </div>
-                <div id="hero-unit-panel" class="sub-surface p-5 sm:p-6 space-y-4" role="tabpanel" aria-live="polite">
-                  <div class="text-xs text-ink-muted">Memuat ringkasan satuan pendidikan...</div>
-                </div>
+              <div id="hero-unit-panel" class="sub-surface p-5 sm:p-6 space-y-4" role="tabpanel" aria-live="polite">
+                <div class="text-xs text-ink-muted">Memuat ringkasan satuan pendidikan...</div>
               </div>
             </div>
 
@@ -450,7 +273,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div class="lg:col-span-7 space-y-2.5">
             <span class="typo-label-caps block reveal-text" style="--stagger-delay: 0ms;">Profil &amp; Tata Kelola Lembaga</span>
-            <h2 class="typo-h2 reveal-text" data-ypia-split style="--stagger-delay: 70ms;">Legalitas Badan Hukum &amp; Struktur Kepemimpinan</h2>
+            <h2 class="typo-h2 reveal-text" style="--stagger-delay: 70ms;">Legalitas Badan Hukum &amp; Struktur Kepemimpinan</h2>
             <p class="text-sm text-ink-secondary reveal-on-scroll" style="--stagger-delay: 140ms;">
               Tata kelola Yayasan Pendidikan Islam Al-Mun'imiyah diselenggarakan berdasarkan Statuta Yayasan dengan pemisahan wewenang antara Dewan Pembina, Dewan Pengawas, Pengurus Harian, dan Kepala Satuan Pendidikan.
             </p>
@@ -474,12 +297,12 @@
         </div>
 
         <!-- Struktur Pimpinan dalam Grid 3 Kolom -->
-        <div id="profil-struktur-grid" data-ypia-fan class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite">
+        <div id="profil-struktur-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite">
           <div class="nextra-card text-sm text-ink-muted">Memuat data struktur kepemimpinan yayasan...</div>
         </div>
 
         <!-- 1 Kartu Horizontal Elegan: Pusat Rujukan Regulasi & Pengetahuan Terpadu (Glassmorphism) -->
-        <div data-ypia-grow class="nextra-card glass-card notice-accent flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal-on-scroll">
+        <div class="nextra-card glass-card notice-accent flex flex-col lg:flex-row lg:items-center justify-between gap-8 reveal-on-scroll">
           <div class="space-y-2 max-w-2xl">
             <span class="typo-label-caps">Rujukan Internal Pimpinan &amp; Tenaga Pendidik</span>
             <h3 class="typo-h3">Pusat Rujukan Regulasi &amp; Pengetahuan Terpadu</h3>
@@ -511,14 +334,14 @@
       <div class="stack-inner container-1100 space-y-12">
         <div class="max-w-2xl space-y-2.5">
           <span class="typo-label-caps block reveal-text" style="--stagger-delay: 0ms;">Satuan Pendidikan Terpadu</span>
-          <h2 class="typo-h2 reveal-text" data-ypia-split style="--stagger-delay: 70ms;">Lima Jenjang Pendidikan Berakreditasi A (Unggul)</h2>
+          <h2 class="typo-h2 reveal-text" style="--stagger-delay: 70ms;">Lima Jenjang Pendidikan Berakreditasi A (Unggul)</h2>
           <p class="text-sm text-ink-secondary reveal-on-scroll" style="--stagger-delay: 140ms;">
             Setiap jenjang dirancang dengan jam belajar efektif yang proporsional, target capaian tahfidz Al-Qur'an bersanad, serta muatan sains dan teknologi terapan.
           </p>
         </div>
 
         <!-- Grid 5 Kartu Unit Pendidikan -->
-        <div id="unit-cards-grid" data-ypia-fan class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite">
+        <div id="unit-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite">
           <div class="nextra-card text-sm text-ink-muted">Memuat informasi lima satuan pendidikan...</div>
         </div>
       </div>
@@ -531,7 +354,7 @@
       <div class="stack-inner container-1100 space-y-14">
         <div class="max-w-2xl space-y-2.5">
           <span class="typo-label-caps block reveal-text" style="--stagger-delay: 0ms;">Penerimaan Peserta Didik Baru (TA 2026/2027)</span>
-          <h2 class="typo-h2 reveal-text" data-ypia-split style="--stagger-delay: 70ms;">Biaya Pendidikan, Beasiswa, dan Pendaftaran Online</h2>
+          <h2 class="typo-h2 reveal-text" style="--stagger-delay: 70ms;">Biaya Pendidikan, Beasiswa, dan Pendaftaran Online</h2>
           <p class="text-sm text-ink-secondary reveal-on-scroll" style="--stagger-delay: 140ms;">
             Informasi resmi rincian biaya masuk, ketentuan keringanan sesuai Statuta Pasal 9 Ayat (5), serta layanan formulir pendaftaran daring.
           </p>
@@ -1138,7 +961,7 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
             <span class="typo-label-caps block reveal-text" style="--stagger-delay: 0ms;">Layanan Informasi &amp; Pendampingan Orang Tua</span>
-            <h2 class="typo-h2 reveal-text" data-ypia-split style="--stagger-delay: 70ms;">Konsultasi Layanan &amp; Pertanyaan Umum</h2>
+            <h2 class="typo-h2 reveal-text" style="--stagger-delay: 70ms;">Konsultasi Layanan &amp; Pertanyaan Umum</h2>
             <p class="text-sm text-ink-secondary reveal-on-scroll" style="--stagger-delay: 140ms;">
               Sampaikan pertanyaan mengenai pendaftaran, kurikulum, maupun rincian biaya melalui layanan konsultasi interaktif bersama Ustadzah Fatimah.
             </p>
@@ -1160,7 +983,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Kiri: Chatbot Minimalis -->
-          <div data-ypia-grow class="lg:col-span-7 nextra-card !p-0 flex flex-col h-[560px] overflow-hidden reveal-on-scroll">
+          <div class="lg:col-span-7 nextra-card !p-0 flex flex-col h-[560px] overflow-hidden reveal-on-scroll">
             <div class="chat-bar px-6 py-4 border-b flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full chat-avatar-bot flex items-center justify-center shrink-0">
@@ -1349,8 +1172,7 @@
   <script defer src="./js/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script defer src="./js/motion-ypia.js?v=5"></script>
+  <script defer src="./js/motion-ypia.js?v=17"></script>
 </body>
 </html>
